@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ – TrusTerra</title>
+  <meta name="description"
+    content="Frequently asked questions about selling your used electric vehicle on TrusTerra — pricing, inspection, documents, payment, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #0042BC;
+      --green: #02B93A;
+      --font: 'IBM Plex Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      color: #222;
+      overflow-x: hidden;
+      background: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      padding: 7px 24px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .top-bar a {
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-bar a img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    /* HEADER */
+    header {
+      background: #fff;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .10);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img {
+      height: 46px;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav ul li a {
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 6px;
+      color: #222;
+      transition: background .18s, color .18s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: #f0f6ff;
+      color: var(--blue);
+    }
+
+    nav ul li.cta-nav a {
+      background: var(--blue);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    nav ul li.cta-nav a:hover {
+      background: #0036a3;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #222;
+      border-radius: 2px;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: #fff;
+      z-index: 999;
+      padding: 12px 0 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav ul li a {
+      display: block;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* HERO */
+    .faq-hero {
+      background: url('assets/hero-bg.png') center/cover no-repeat;
+      color: #111;
+      padding: 80px 10% 70px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .faq-hero .breadcrumb a,
+    .faq-hero .breadcrumb span {
+      color: #111;
+      opacity: 1;
+    }
+
+    .faq-hero .breadcrumb {
+      font-size: 13px;
+      color: #111;
+      margin-bottom: 18px;
+    }
+
+    .faq-hero .breadcrumb a {
+      color: #111;
+    }
+
+    .faq-hero .breadcrumb span {
+      margin: 0 6px;
+      color: #111;
+    }
+
+    .faq-hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .faq-hero p {
+      font-size: 18px;
+      opacity: .85;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    /* FAQ BODY */
+    .faq-body {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    /* CATEGORY LABEL */
+    .faq-category {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin: 40px 0 16px;
+    }
+
+    .faq-category:first-child {
+      margin-top: 0;
+    }
+
+    /* ACCORDION */
+    .faq-item {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: box-shadow .2s;
+    }
+
+    .faq-item:hover {
+      box-shadow: 0 4px 16px rgba(0, 66, 188, .08);
+    }
+
+    .faq-item.open {
+      border-color: var(--blue);
+      box-shadow: 0 4px 20px rgba(0, 66, 188, .12);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      text-align: left;
+      gap: 12px;
+      transition: background .18s;
+    }
+
+    .faq-item.open .faq-question {
+      background: #f0f6ff;
+      color: var(--blue);
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background .2s, transform .3s;
+    }
+
+    .faq-icon i {
+      font-size: 12px;
+      color: #555;
+      transition: color .2s;
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--blue);
+      transform: rotate(45deg);
+    }
+
+    .faq-item.open .faq-icon i {
+      color: #fff;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .25s ease;
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.75;
+    }
+
+    .faq-answer.show {
+      max-height: 500px;
+      padding: 0 20px 20px;
+    }
+
+    .faq-answer a {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    /* CTA STRIP */
+    .faq-cta {
+      background: linear-gradient(135deg, #0042BC, #0066ff);
+      color: #fff;
+      border-radius: 16px;
+      padding: 40px 36px;
+      text-align: center;
+      margin-top: 56px;
+    }
+
+    .faq-cta h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .faq-cta p {
+      font-size: 15px;
+      opacity: .85;
+      margin-bottom: 20px;
+    }
+
+    .faq-cta a {
+      display: inline-block;
+      background: #fff;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      transition: opacity .18s;
+    }
+
+    .faq-cta a:hover {
+      opacity: .88;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0b1a35;
+      color: rgba(255, 255, 255, .65);
+      padding: 56px 0 0;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-logo img {
+      height: 42px;
+      margin-bottom: 16px;
+      filter: brightness(10);
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 260px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .7);
+      font-size: 14px;
+      transition: background .2s;
+    }
+
+    .social-link:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .55);
+    }
+
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .footer-contact-item i {
+      color: var(--green);
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .footer-contact-item a {
+      color: rgba(255, 255, 255, .58);
+    }
+
+    .footer-contact-item a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .faq-body {
+        padding: 40px 16px 60px;
+      }
+
+      .faq-hero {
+        padding: 40px 20px 36px;
+      }
+    }
+
+    /* WHATSAPP */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 58px;
+      height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
+      z-index: 9999;
+    }
+
+    .whatsapp-float img {
+      width: 32px;
+      height: 32px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="tel:+919871063011"><img src="assets/phone-icon.png" alt="phone" />+91-9871063011</a>
+    <a href="mailto:contact@trusterra.in"><img src="assets/email-icon.png" alt="email" />contact@trusterra.in</a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo"><img src="assets/logo.png" alt="TrusTerra" /></a>
+      <nav>
+        <ul>
+          <li><a href="/">Sell</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/how-tt-works">How TT Works</a></li>
+          <li><a href="/faq" class="active">FAQ's</a></li>
+          <li><a href="/contact-us">Contact us</a></li>
+          <li class="cta-nav"><a href="/join-the-revolution">Join the Revolution</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="/" onclick="toggleMenu()">Sell</a></li>
+      <li><a href="/about-us" onclick="toggleMenu()">About Us</a></li>
+      <li><a href="/how-tt-works" onclick="toggleMenu()">How TT Works</a></li>
+      <li><a href="/faq" onclick="toggleMenu()">FAQ's</a></li>
+      <li><a href="/contact-us" onclick="toggleMenu()">Contact us</a></li>
+      <li class="cta-nav"><a href="/join-the-revolution" onclick="toggleMenu()">Join the Revolution</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="faq-hero">
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about selling your used EV on TrusTerra.</p>
+  </div>
+
+  <!-- FAQ BODY -->
+  <div class="faq-body">
+
+    <p class="faq-category">Pricing &amp; Valuation</p>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How does TrusTerra determine the price of my used EV?
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        TrusTerra uses an AI-driven valuation model that analyses over 200 data points specific to electric vehicles —
+        including battery health, software version, range degradation, charging history, and vehicle age. This gives you
+        a fair, transparent market price rather than a generic estimate.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What is the TruEV Score™?
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        The TruEV Score™ is India's first EV-specific scoring framework, developed by TrusTerra. It evaluates battery
+        health (State of Health, cycle count, thermal history), range reliability, and residual life estimation to give
+        buyers, sellers, and lenders a standardised, trustable score for any pre-owned electric 2- or 3-wheeler.
+      </div>
+    </div>
+
+    <p class="faq-category">Inspection &amp; Process</p>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Do I need to bring my EV to a centre for inspection?
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        No. Our certified technician comes to your home or office at a time that suits you. The at-home inspection
+        typically takes 45–60 minutes, and you don't need to travel anywhere.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How long does the entire selling process take?
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        Most sellers complete the process within 3–5 business days. This includes the instant price estimate, at-home
+        inspection, paperwork, RC transfer, and final payment. We aim to make it as fast and hassle-free as possible.
+      </div>
+    </div>
+
+    <p class="faq-category">Documents &amp; Payment</p>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What documents do I need to sell my EV?
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        You'll need the RC (Registration Certificate), valid insurance, PUC certificate, and a government-issued ID. Our
+        team guides you through every step — we handle the RC transfer and all related paperwork on your behalf.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How and when do I receive payment?
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        Payment is made via secure bank transfer directly to your account within 24 hours of completing the paperwork
+        and vehicle handover. TrusTerra maintains full documentation of the transaction for your peace of mind.
+      </div>
+    </div>
+
+    <p class="faq-category">Coverage &amp; Availability</p>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Which cities does TrusTerra currently operate in?
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        We currently operate in major cities across India and are expanding rapidly. Contact us at <a
+          href="tel:+919871063011">+91-9871063011</a> or <a href="mailto:contact@trusterra.in">contact@trusterra.in</a>
+        to check if your city is covered.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Which types of EVs does TrusTerra accept?
+        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+      </button>
+      <div class="faq-answer">
+        We currently specialise in pre-owned electric 2-wheelers (e-scooters, e-bikes) and 3-wheelers (e-rickshaws,
+        e-autos). We are working on expanding to electric 4-wheelers soon.
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="faq-cta">
+      <h3>Still have questions?</h3>
+      <p>Our team is happy to help. Reach out and we'll get back to you promptly.</p>
+      <a href="https://wa.me/919871063011" target="_blank">Chat on WhatsApp →</a>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/logo-footer.png" alt="TrusTerra" /></div>
+          <p>India's First Used Electric Vehicle Marketplace. Connecting EV owners with verified dealers for a
+            transparent, hassle-free selling experience.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/trusterra.in/" target="_blank" class="social-link"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Trusterra" target="_blank" class="social-link"><i
+                class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/company/trusterra/" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Sell Your EV</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/how-tt-works">How TT Works</a></li>
+            <li><a href="/faq">FAQ's</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/news">Media</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a
+                href="tel:+919871063011">+91-9871063011</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a
+                href="mailto:contact@trusterra.in">contact@trusterra.in</a></span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span><a
+                href="https://wa.me/919871063011" target="_blank">WhatsApp Us</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>New Delhi, India</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 TrusTerra. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919871063011" target="_blank" class="whatsapp-float">
+    <img src="assets/whatsapp.svg" alt="WhatsApp" />
+  </a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-answer').classList.remove('show');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.classList.add('show');
+      }
+    }
+  </script>
+</body>
+
+</html>

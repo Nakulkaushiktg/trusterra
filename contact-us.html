@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us – TrusTerra</title>
+  <meta name="description"
+    content="Get in touch with TrusTerra. We are here to help you sell your used EV seamlessly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #0042BC;
+      --green: #02B93A;
+      --font: 'IBM Plex Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      color: #222;
+      overflow-x: hidden;
+      background: #f9fafb;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      padding: 7px 24px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .top-bar a {
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-bar a img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    /* HEADER */
+    header {
+      background: #fff;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .10);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img {
+      height: 46px;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav ul li a {
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 6px;
+      color: #222;
+      transition: background .18s, color .18s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: #f0f6ff;
+      color: var(--blue);
+    }
+
+    nav ul li.cta-nav a {
+      background: var(--blue);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    nav ul li.cta-nav a:hover {
+      background: #0036a3;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #222;
+      border-radius: 2px;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: #fff;
+      z-index: 999;
+      padding: 12px 0 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav ul li a {
+      display: block;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* CONTACT PAGE SPECIFIC STYLES */
+    .contact-hero {
+      background: url('assets/hero-bg.png') center/cover no-repeat;
+      color: #111;
+      padding: 80px 10% 70px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .contact-hero .breadcrumb a,
+    .contact-hero .breadcrumb span {
+      color: #111;
+      opacity: 1;
+    }
+
+    .contact-hero .breadcrumb {
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .contact-hero .breadcrumb a {
+      color: #111;
+    }
+
+    .contact-hero .breadcrumb span {
+      margin: 0 6px;
+      color: #111;
+    }
+
+    .contact-hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .contact-hero p {
+      font-size: 18px;
+      opacity: .85;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    .contact-body {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+    }
+
+    @media (max-width: 900px) {
+      .contact-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-form-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+    }
+
+    .contact-form-card h3 {
+      font-size: 24px;
+      color: var(--blue);
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 15px;
+      transition: border-color .2s;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: var(--blue);
+      outline: none;
+    }
+
+    .input-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .submit-btn:hover {
+      background: #0036a3;
+    }
+
+    .contact-info {
+      padding: 20px 0;
+    }
+
+    .contact-info h3 {
+      font-size: 24px;
+      color: #111;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+
+    .info-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #f0f6ff;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .info-text h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 6px;
+    }
+
+    .info-text p,
+    .info-text a {
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    .info-text a:hover {
+      color: var(--blue);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0b1a35;
+      color: rgba(255, 255, 255, .65);
+      padding: 56px 0 0;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-logo img {
+      height: 42px;
+      margin-bottom: 16px;
+      filter: brightness(10);
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 260px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .7);
+      font-size: 14px;
+      transition: background .2s;
+    }
+
+    .social-link:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .55);
+    }
+
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .footer-contact-item i {
+      color: var(--green);
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .footer-contact-item a {
+      color: rgba(255, 255, 255, .58);
+    }
+
+    .footer-contact-item a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+
+    /* WHATSAPP */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 58px;
+      height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
+      z-index: 9999;
+    }
+
+    .whatsapp-float img {
+      width: 32px;
+      height: 32px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="tel:+919871063011"><img src="assets/phone-icon.png" alt="phone" />+91-9871063011</a>
+    <a href="mailto:contact@trusterra.in"><img src="assets/email-icon.png" alt="email" />contact@trusterra.in</a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo"><img src="assets/logo.png" alt="TrusTerra" /></a>
+      <nav>
+        <ul>
+          <li><a href="/">Sell</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/how-tt-works">How TT Works</a></li>
+          <li><a href="/faq">FAQ's</a></li>
+          <li><a href="/contact-us" class="active">Contact us</a></li>
+          <li class="cta-nav"><a href="/join-the-revolution">Join the Revolution</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="/" onclick="toggleMenu()">Sell</a></li>
+      <li><a href="/about-us" onclick="toggleMenu()">About Us</a></li>
+      <li><a href="/how-tt-works" onclick="toggleMenu()">How TT Works</a></li>
+      <li><a href="/faq" onclick="toggleMenu()">FAQ's</a></li>
+      <li><a href="/contact-us" onclick="toggleMenu()">Contact us</a></li>
+      <li class="cta-nav"><a href="/join-the-revolution" onclick="toggleMenu()">Join the Revolution</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="contact-hero">
+    <h1>Get in Touch with TrusTerra</h1>
+    <p>We are here to help you with everything related to selling your used EV. Drop us a message and we'll get back to
+      you shortly.</p>
+  </div>
+
+  <!-- CONTACT BODY -->
+  <div class="contact-body">
+    <!-- FORM -->
+    <div class="contact-form-card">
+      <h3>Send us a Message</h3>
+      <form id="contactForm" onsubmit="handleContact(event)">
+        <div class="input-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required placeholder="Enter your full name" />
+        </div>
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required placeholder="Enter your email address" />
+        </div>
+        <div class="input-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number" />
+        </div>
+        <div class="input-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" required placeholder="How can we help you?"></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+        <p id="formStatus" style="margin-top: 16px; font-size: 14px; color: var(--green); display: none;">Thank you!
+          Your message has been sent.</p>
+      </form>
+    </div>
+
+    <!-- INFO -->
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+        <div class="info-text">
+          <h4>Phone</h4>
+          <p>Call us at <a href="tel:+919871063011" style="font-weight:600;color:var(--blue);">+91-9871063011</a></p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <div class="info-text">
+          <h4>WhatsApp</h4>
+          <p>Chat with us instantly on <a href="https://wa.me/919871063011" target="_blank"
+              style="font-weight:600;color:var(--blue);">WhatsApp</a></p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+        <div class="info-text">
+          <h4>Email</h4>
+          <p>Drop us a line at <a href="mailto:contact@trusterra.in"
+              style="font-weight:600;color:var(--blue);">contact@trusterra.in</a></p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="info-text">
+          <h4>Office Location</h4>
+          <p>New Delhi, India<br>Operating across major Indian cities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/logo-footer.png" alt="TrusTerra" /></div>
+          <p>India's First Used Electric Vehicle Marketplace. Connecting EV owners with verified dealers for a
+            transparent, hassle-free selling experience.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/trusterra.in/" target="_blank" class="social-link"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Trusterra" target="_blank" class="social-link"><i
+                class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/company/trusterra/" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Sell Your EV</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/how-tt-works">How TT Works</a></li>
+            <li><a href="/faq">FAQ's</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/news">Media</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a
+                href="tel:+919871063011">+91-9871063011</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a
+                href="mailto:contact@trusterra.in">contact@trusterra.in</a></span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span><a
+                href="https://wa.me/919871063011" target="_blank">WhatsApp Us</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>New Delhi, India</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 TrusTerra. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919871063011" target="_blank" class="whatsapp-float">
+    <img src="assets/whatsapp.svg" alt="WhatsApp" />
+  </a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('formStatus');
+
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      // Simulate API call
+      setTimeout(() => {
+        btn.textContent = 'Send Message';
+        btn.disabled = false;
+        document.getElementById('contactForm').reset();
+        status.style.display = 'block';
+        setTimeout(() => status.style.display = 'none', 5000);
+      }, 1200);
+    }
+  </script>
+</body>
+
+</html>

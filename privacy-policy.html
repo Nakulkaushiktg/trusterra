@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – TrusTerra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --blue: #0042BC; --green: #02B93A; --font: 'IBM Plex Sans', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: #222; overflow-x: hidden; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* TOP BAR & HEADER STYLES */
+    .top-bar { background: var(--blue); color: #fff; font-size: 13px; padding: 7px 24px; display: flex; justify-content: flex-end; align-items: center; gap: 28px; }
+    .top-bar a { color: #fff; display: flex; align-items: center; gap: 8px; }
+    .top-bar a img { width: 18px; height: 18px; object-fit: contain; }
+
+    header { background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.10); position: sticky; top: 0; z-index: 1000; }
+    .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .logo img { height: 46px; }
+    nav ul { display: flex; align-items: center; gap: 4px; }
+    nav ul li a { font-size: 14px; font-weight: 500; padding: 8px 13px; border-radius: 6px; color: #222; transition: background .18s, color .18s; }
+    nav ul li a:hover, nav ul li a.active { background: #f0f6ff; color: var(--blue); }
+    nav ul li.cta-nav a { background: var(--blue); color: #fff; padding: 9px 18px; border-radius: 8px; font-weight: 600; }
+    nav ul li.cta-nav a:hover { background: #0036a3; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #222; border-radius: 2px; }
+    .mobile-nav { display: none; position: fixed; top: 68px; left: 0; right: 0; background: #fff; z-index: 999; padding: 12px 0 20px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+    .mobile-nav.open { display: block; }
+    .mobile-nav ul li a { display: block; padding: 12px 24px; font-size: 15px; font-weight: 500; }
+    @media (max-width: 768px) { nav { display: none; } .hamburger { display: flex; } }
+
+    /* HERO */
+    .page-hero { background: url('assets/hero-bg.png') center/cover no-repeat; color: #111; padding: 80px 10% 70px; border-bottom: 1px solid #e5e7eb; }
+    .page-hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 700; line-height: 1.2; margin-bottom: 14px; text-transform: capitalize; }
+
+    /* CONTENT */
+    .cms-content { padding: 60px 10%; max-width: 1280px; margin: 0 auto; line-height: 1.8; color: #444; }
+    .cms-content h2, .cms-content h3 { color: #111; margin: 32px 0 16px; font-weight: 700; }
+    .cms-content h2 { font-size: 24px; }
+    .cms-content p { margin-bottom: 20px; font-size: 15px; }
+    .cms-content ul { list-style: disc; margin-left: 24px; margin-bottom: 20px; }
+    .cms-content li { margin-bottom: 8px; font-size: 15px; }
+    .cms-content strong { color: #222; }
+    
+    /* MAGENTO PAGE BUILDER OVERRIDES */
+    .cms-content [data-content-type="text"] { font-family: inherit !important; font-size: inherit !important; line-height: inherit !important; }
+    .cms-content style { display: none; }
+
+    /* FOOTER */
+    footer { background: #0b1a35; color: rgba(255,255,255,.65); padding: 56px 0 0; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; padding-bottom: 40px; }
+    .footer-logo img { height: 42px; margin-bottom: 16px; filter: brightness(10); }
+    .footer-brand p { font-size: 13px; line-height: 1.8; max-width: 260px; }
+    .social-links { display: flex; gap: 12px; margin-top: 20px; }
+    .social-link { width: 36px; height: 36px; background: rgba(255,255,255,.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); font-size: 14px; transition: background .2s; }
+    .social-link:hover { background: var(--blue); color: #fff; }
+    .footer-col h4 { font-size: 13px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 16px; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,.55); }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-contact-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; font-size: 13px; }
+    .footer-contact-item i { color: var(--green); font-size: 14px; margin-top: 3px; }
+    .footer-contact-item a { color: rgba(255,255,255,.58); }
+    .footer-contact-item a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,.38); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 13px; color: rgba(255,255,255,.38); }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: 10px; text-align: center; } }
+
+    /* WHATSAPP */
+    .whatsapp-float { position: fixed; bottom: 28px; right: 28px; width: 58px; height: 58px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,.22); z-index: 9999; }
+    .whatsapp-float img { width: 32px; height: 32px; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="tel:+919871063011"><img src="assets/phone-icon.png" alt="phone" />+91-9871063011</a>
+    <a href="mailto:contact@trusterra.in"><img src="assets/email-icon.png" alt="email" />contact@trusterra.in</a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo"><img src="assets/logo.png" alt="TrusTerra" /></a>
+      <nav>
+        <ul>
+          <li><a href="/">Sell</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/how-tt-works">How TT Works</a></li>
+          <li><a href="/faq">FAQ's</a></li>
+          <li><a href="/contact-us">Contact us</a></li>
+          <li class="cta-nav"><a href="/join-the-revolution">Join the Revolution</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="/" onclick="toggleMenu()">Sell</a></li>
+      <li><a href="/about-us" onclick="toggleMenu()">About Us</a></li>
+      <li><a href="/how-tt-works" onclick="toggleMenu()">How TT Works</a></li>
+      <li><a href="/faq" onclick="toggleMenu()">FAQ's</a></li>
+      <li><a href="/contact-us" onclick="toggleMenu()">Contact us</a></li>
+      <li class="cta-nav"><a href="/join-the-revolution" onclick="toggleMenu()">Join the Revolution</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <h1>Privacy Policy</h1>
+  </div>
+
+  <!-- CONTENT -->
+  <main class="cms-content">
+    <style>#html-body [data-pb-style=ORK45HN],#html-body [data-pb-style=YCHJNGR]{background-position:left top;background-size:cover;background-repeat:no-repeat;background-attachment:scroll}#html-body [data-pb-style=YCHJNGR]{justify-content:flex-start;display:flex;flex-direction:column}#html-body [data-pb-style=ORK45HN]{align-self:stretch}#html-body [data-pb-style=JDUGR9I]{display:flex;width:100%}#html-body [data-pb-style=P4ECKPV]{justify-content:flex-start;display:flex;flex-direction:column;background-position:left top;background-size:cover;background-repeat:no-repeat;background-attachment:scroll;width:100%;align-self:stretch}#html-body [data-pb-style=DY5HLS0]{text-align:left}#html-body [data-pb-style=NM6HUNX]{justify-content:flex-start;display:flex;flex-direction:column;background-position:left top;background-size:cover;background-repeat:no-repeat;background-attachment:scroll}</style><div data-content-type="row" data-appearance="contained" data-element="main"><div class="privacy-policy-cms" data-enable-parallax="0" data-parallax-speed="0.5" data-background-images="{}" data-background-type="image" data-video-loop="true" data-video-play-only-visible="true" data-video-lazy-load="true" data-video-fallback-src="" data-element="inner" data-pb-style="YCHJNGR"><div class="pagebuilder-column-group Privacy-Policy-Column" data-background-images="{}" data-content-type="column-group" data-appearance="default" data-grid-size="12" data-element="main" data-pb-style="ORK45HN"><div class="pagebuilder-column-line" data-content-type="column-line" data-element="main" data-pb-style="JDUGR9I"><div class="pagebuilder-column" data-content-type="column" data-appearance="full-height" data-background-images="{}" data-element="main" data-pb-style="P4ECKPV"><h2 data-content-type="heading" data-appearance="default" data-element="main">Privacy Policy</h2><div data-content-type="text" data-appearance="default" data-element="main"><p id="T9I8DA2" class="MsoNormal">We, www.trusterra.co.in, the creator of this Privacy Policy are committed to ensuring your privacy. Accordingly, we have developed this Policy in order to explain to you how we collect, use, communicate and disclosed and make use of <span style="font-size: 16px;">information</span> about you. This privacy policy should be read in accordance with any agreement you have with www.Trusterra.com including our Terms of Service. We will make readily available to customers information about our policies and practices relating to the management of personal information.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">OVERVIEW</h3><div data-content-type="text" data-appearance="default" data-element="main"><p id="EYMS6BX" class="MsoNormal">We commit to respecting your privacy data and we voluntarily follow the stringent international policies and laws on data privacy. We further recognize your need for appropriate protection and management of any personally identifiable information ("Personal Information") you share with us. Personal Information that is considered personal about you would be strictly stored in our databases till such period of time ("Cut-Off Period") when we can use this Personal Information to potentially provide services to you. For sake of clarity all the Personal Information beyond the Cut-Off Period would be destroyed from our databases and would be inaccessible to anyone including us. Personal Information would not be shared with any third party without your explicit permission unless and until it is mandated by Government agencies or court of law.</p></div><div data-content-type="text" data-appearance="default" data-element="main"><p id="QM4JT5V" class="MsoNormal">We have always honoured our users' rights to data privacy and protection. Over the years, we've demonstrated our commitment to this by consistently exceeding industry standards. We have no need to collect and <span style="font-size: 16px;">process</span> users' information beyond what is required for the functioning of our products, and this will never change. We have a privacy-conscious culture here and we maintain all data protection norms as regulated by TRAI and in sync with other global data protection regulations, such as GDPR and CCPA.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">NOTIFICATION OF MODIFICATION AND CHANGES TO THE TERMS OF SERVICE AND THE PRIVACY POLICY</h3><div data-content-type="text" data-appearance="default" data-element="main"><p id="XLS58CK" class="MsoNormal">We reserve the right to change the Terms and Privacy <span style="font-size: 16px;">Policy</span> from time to time as we deem fit, without any intimation to you, and your continued use of the service/site will signify your acceptance of any amendment to these terms. You are therefore advised to re-read the Terms of Service on a regular basis. Should it be that you do not accept any of the modifications or amendments to the Terms, you may terminate your use of this website immediately.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">INFORMATION WE COLLECT</h3><div data-content-type="text" data-appearance="default" data-element="main"><p id="JC7J6SB" class="MsoNormal">Information directly obtained from you Our site requires you to give us contact information like name, address, e-mail, telephone number, identification number, location, debit card information; and credit card information for payments for the purposes of availing our services as listed on the Website. In order to facilitate the sale/ purchase of used bikes and other arrangements, we may also require you to provide us with information about your preferences. Any communication between you and Trusterra along with queries and posts on our website are also included in this Privacy Policy. Certain information, such as your name, e-mail addresses, is collected in order to, among other things; verify your identity, use it as account numbers in our record system and to provide information for the leads generated. We may also enable features that require our access to your photo gallery to collect Images, for the purpose to upload on our database for purchase your <span style="font-size: 16px;">vehicle</span> on our platform. Information collected indirectly: We may also, obtain information relating to you from third party sources such as social networking websites, databases, dealers, etc. This information includes your name, preferred bike, phone number, e-mail id, and other information on those sites/ dealers, demographic data like age, gender, and other interests; viewing data and advertisement interaction, content, information about your correspondences, and the destination/origin of communication between you and any other person using our website or services. These include (but are not limited to) email communications, blogs, chat room communications, discussion board communications, instant message communications, and experts forum communications for the purposes of providing our services.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">COOKIES</h3><div data-content-type="text" data-appearance="default" data-element="main"><p id="HN0M3XX" class="MsoNormal">We use data collection devices such as "cookies" on certain pages of our Website. "Cookies" are small files sited on your hard drive that assist us in providing customized services. We also offer certain features that are only available through the use of a "cookie". Cookies can also help us provide information, which is targeted to your interests. Cookies may be used whether you register with us or not. We use traffic log cookies to identify which pages are being used. This helps us analyze data about web page traffic and improve our website in order to tailor it to customer needs. We only use this information for statistical analysis purposes. For example, we may use cookies to personalize your experience at our web pages for e.g., to recognize you by name when you return to our site), save your password in password-protected areas, and enable you to use book test ride carts on our sites. We also may use cookies to offer you products, programs, or services. Overall, <span style="font-size: 16px;">cookies</span> help us provide you with a better website, by enabling us to monitor which pages you find useful and which you do not. You can choose to accept or decline cookies. Most web <span style="font-size: 15px;">browsers</span> automatically accept cookies, but you can usually modify your browser setting to decline cookies if you prefer. This may prevent you from taking full advantage of the website. We may also use "Web beacons" or clear.gifs on this website. "Web beacons" or clear.gifs are small pieces of codes placed on a web page to monitor the behavior and collect data about the visitors viewing a web page. For e.g., web beacons can be used to count the users who visit a web page or to deliver a cookie to the browser of a visitor viewing that page.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">LOCATION</h3><div data-content-type="text" data-appearance="default" data-element="main"><p id="JUB9YTY" class="MsoNormal"><span style="font-size: 16px;">On Device : When and if You download and/or use Our Platform through Your device, We may receive information about Your location and Your device, including a unique identifier number for Your device, device model, operating systems, versions, software, file names, advertisement identifiers and mobile network information. We may use this information to provide You with location-based Services including but not limited to search results and other personalized content. When You use the Platform through the telecommunication device, we collect Your location data. If You permit the Platform to access Your location through the permission system used by Your mobile operating system, We may also collect the precise location of Your device when the App is running in the foreground or background. We may also derive Your approximate location from Your IP address. Location: You acknowledge and agree that Your geo-location information is required for You to avail the Trusterra Services and initiate transactions on the Platform. You acknowledge and hereby consent to the monitoring and tracking of Your geo-location information. In addition, Trusterra may share Your geo-location information with Trusterra Master Franchise, Franchise, Trusterra Partners (as the case maybe). Trusterra shall use Your location based information that is captured by Trusterra through a global positioning system when You are using Your personal computer or mobile device to request a Trusterra Service on its Platform. Such location based information shall be used by Trusterra to facilitate and improve the Trusterra Services being offered to You. You acknowledge and hereby consent to the monitoring and tracking of Your geo-location information. In addition, the Trusterra Partner may have access to such geo-location.</span></p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">Location Based Services</h3><div data-content-type="text" data-appearance="default" data-element="main"><p id="UW9IGK1" class="MsoNormal"><span style="font-size: 16px;">You acknowledge and agree that Your geo-location information is required from You to provide the enhanced Services to the Users, using the Platform and is required by Trusterra for it to provide You with Trusterra Services. You acknowledge and hereby consent to the following:(a) Your geo‐location information will be monitored and tracked by Trusterra, when You are logged into Your Account on the Platform and available to receive requests for providing Trusterra Services from the Users, (b) the approximate location of Your device will be displayed to the User before and during the provision of Trusterra Services to such User. In addition, Trusterra may monitor, track and share Your geo‐location information obtained by the Platform and Trusterra Master Franchise, Trusterra Franchise, Trusterra Partner Device, as the case may be, for safety, security, technical, marketing and commercial purposes, including to provide and improve Trusterra’s products and services.</span></p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">USE OF YOUR INFORMATION</h3><div data-content-type="text" data-appearance="default" data-element="main"><p class="MsoNormal"><span style="font-size: 14px;"><!-- [if !supportLists]--><span style="font-size: 16px;"><span style="mso-list: Ignore;">·&nbsp;</span><!--[endif]-->We collect and use your “Personal Information” only to conduct our business, to help us deliver our products and services to improve our business.</span></span></p>
+<p class="MsoNormal"><span style="font-size: 16px;"><!-- [if !supportLists]--><span style="mso-list: Ignore;">·&nbsp;</span><!--[endif]-->Your contact information is used to contact you when necessary. We use your IP address to understand your requirements, to help diagnose problems with our server, and to administer our Website. Your IP address is also used to help identify you and to gather broad demographic information. Finally, we may use your IP address to help protect our partners and ourselves from fraud. We will continue to enhance our security procedures as new technology becomes available. We will transfer information about you if we are acquired by or merged with another company. In this event, we will notify you by email or by putting a prominent notice on the site before information about you is transferred and becomes subject to a different privacy policy.</span></p>
+<p class="MsoNormal"><span style="font-size: 16px;"><!-- [if !supportLists]--><span style="mso-list: Ignore;">·&nbsp;</span><!--[endif]-->We may under certain circumstances procure an element of the Services from a third party service provider. To the extent that it may be necessary, and solely for the purposes of providing the Service to you, you agree that we may disclose to such third party any of your “Personal Information” that may be necessary for the procurement of services from the third party.</span></p>
+<p class="MsoNormal"><span style="font-size: 16px;"><!-- [if !supportLists]--><span style="mso-list: Ignore;">·&nbsp;</span><!--[endif]-->For example, we may share your contact information with a third party to ensure delivery of the service to you. You consent to this sharing of information and being contacted by our partners by continued use of our service.</span></p>
+<p id="J6BSHS0" class="MsoNormal"><span style="font-size: 16px;"><!-- [if !supportLists]--><span style="mso-list: Ignore;">·&nbsp;</span><!--[endif]-->We neither share any of your Personal Information with third parties not involved in our business, nor sell or trade your Personal Information to third parties for their marketing purposes, without your explicit consent.</span></p>
+<p class="MsoNormal"><span style="font-size: 16px;"><!-- [if !supportLists]--><span style="mso-list: Ignore;">·&nbsp;</span><!--[endif]-->We use your “Personal Information” only as described in this Privacy Policy.</span></p>
+<p class="MsoNormal"><span style="font-size: 16px;"><!-- [if !supportLists]--><span style="mso-list: Ignore;">·&nbsp;</span><!--[endif]-->We use the Personal Information provided by you to notify you about special offers and products or services that may be of interest to you and to otherwise customise your experience with our service. We do not share this information with outside parties except to the extent necessary to complete your order and fulfil your requirements and with the entities mentioned in this Privacy Policy.</span></p>
+<p class="MsoNormal"><span style="font-size: 16px;"><!-- [if !supportLists]--><span style="mso-list: Ignore;">·&nbsp;</span><!--[endif]-->We shall keep your information in our records till the period of time where we can potentially offer our services to you. After such period of time where our services are no more relevant to you, we remove all the information from our records.</span></p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">CONFIDENTIALITY</h3><div data-content-type="text" data-appearance="default" data-element="main"><p class="MsoNormal">Your information is regarded as confidential and therefore will not be divulged to any third party without your explicit approval except to Trusterra Master Franchise, Franchise, Trusterra Partners, (as the case maybe) and unless legally required to do so to the appropriate authorities. Trusterra Master Franchise, Franchise, Trusterra Partners, are under a duty of confidentiality to Trusterra and are only permitted to use your data provided in connection with the provision of agreed services and delivery of products / services. We will not sell, share, or rent your Personal Information to any third party or use your e-mail address or phone number for unsolicited e-mail or unsolicited communication. Any communications sent by us will only be in connection with the provision of agreed services and delivery of products / services.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main" data-pb-style="DY5HLS0">DISCLOSURE OF YOUR INFORMATION</h3><div data-content-type="text" data-appearance="default" data-element="main"><p class="MsoNormal">Due to the existing regulatory environment, we cannot ensure that all of your private communications and other personally identifiable information will never be disclosed in ways not otherwise described in this Privacy Policy. By way of example (without limiting and foregoing), we may be forced to disclose information to the government, law enforcement agencies or third parties. Under certain circumstances, third parties may unlawfully intercept or access transmissions or private communications, or members may abuse or misuse your information that they collect from our Website. Therefore, although we use industry standard practices to protect your privacy, we do not promise, and you should not expect, that your personally identifiable information or private communications would always remain private. As a matter of policy, we do not sell or rent any personally identifiable information about you to any third party. However, the following describes some of the ways that your personally identifiable information may be disclosed: 7.1 Third-Party Service Providers: There may be a number of services offered by third-party service providers that help you use our Website/ services. If you choose to use these optional services, and in the course of doing so, disclose information to the external service providers, and/or grant them permission to collect information about you, then their use of your information is governed by their privacy policy. 7.2 Other Corporate Entities: We share much of our data, including personally identifiable information about you, with our affiliates that are committed to serving your needs and related services. Such data will be shared for the sole purpose of enhancing your experience with us and providing our products and services to you. All products and services provided by a third-party service provider shall be described as such while using our services. We share Personal Information with such service providers only to the extent necessary. However, we cannot place limitations on our service providers` use or disclosure of your Personal Information. To the extent that these entities have access to your information, they will treat it at least as protectively as they treat information they obtain from their other members. It is possible that We and/or subsidiaries, or any combination of such, could merge with or be acquired by another business entity. Should such a combination occur, you should expect that we would share some or all of your information in order to continue to provide the service. You will receive notice of such event (to the extent that it occurs). 7.3 Law and Order: We cooperate with law enforcement inquiries, as well as other third parties to enforce laws, such as: ownership rights, intellectual property rights, fraud and other rights. We can (and you authorize us to) disclose any information about you to law enforcement and other government officials as we, in our sole discretion, believe necessary or appropriate, in connection with an investigation of fraud, ownership infringements, or other activity that is illegal or may expose us or you to legal liability.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">OTHER INFORMATION COLLECTORS</h3><div data-content-type="text" data-appearance="default" data-element="main"><p class="MsoNormal">Except as otherwise expressly included in this Privacy Policy, this document only addresses the use and disclosure of information we collect from you. To the extent that you disclose your information to other parties, whether they are on our Websites, related to our services or on other sites throughout the Internet, different rules may apply to their use or disclosure of the information you disclose to them. To the extent that we use third party advertisers, they adhere to their own privacy policies. Since we do not control the privacy policies of the third parties, you are subject to ask questions before you disclose your Personal Information to others.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">SECURITY</h3><div data-content-type="text" data-appearance="default" data-element="main"><p class="MsoNormal">We treat data as an asset that must be protected against loss and unauthorized access. We will protect Personal Information by reasonable security safeguards against loss or theft, as well as unauthorized access, disclosure, copying, use or modification. We employ many different security techniques to protect such data from unauthorized access by members inside and outside Trusterra. We follow generally accepted industry standards to protect the Personal Information submitted to us, when we receive it. However, "perfect security" does not exist on the Internet. You therefore agree that any security breaches beyond the control of our standard security procedures are at your sole risk and discretion.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">DISCLAIMER</h3><div data-content-type="text" data-appearance="default" data-element="main"><p class="MsoNormal">All disputes involving but not limited to rights conferred, compensation, refunds, and other claims through this policy will be resolved through a two-step Alternate Dispute Resolution mechanism.</p></div><div class="stage-list" data-content-type="text" data-appearance="default" data-element="main"><p class="MsoNormal"><!-- [if !supportLists]-->Stage 1: Mediation. In case of a dispute, the matter will first be attempted to be resolved by a sole mediator who is a neutral third party and will be selected at the mutual acceptance of a proposed mediator by both parties. Both parties may raise a name for sole arbitrator and in case both parties accept the proposed name, the said person shall be appointed as sole mediator. In any case the parties are not able to reach a consensus within two proposed mediators, Trusterra reserves the right to decide who the final mediator is. The decision of the mediator is not binding on both parties, however the parties in good faith will attempt to bind by the decision.</p>
+<p class="MsoNormal"><!-- [if !supportLists]-->Stage 2: Arbitration. In case that mediation does not yield a result suitable or preferred by any one of the parties, arbitration may follow, the award of which is binding on both parties. The Arbitration Board shall comprise three members – one appointed by each party and the third member to be nominated by the two appointed members by mutual consent. Arbitration shall be held at New Delhi, India. The proceedings of arbitration shall be in the English language. The arbitrator’s award shall be final and binding on the Parties. If the dispute cannot be resolved by this two-step Alternate Dispute Resolution mechanism, it shall be referred to the courts at New Delhi, India.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">CONSENT</h3><div data-content-type="text" data-appearance="default" data-element="main"><p class="MsoNormal">By using this website, you consent to the collection, use, and storage of your information by us in the manner described in this Privacy Policy and elsewhere on this website.</p></div><h3 data-content-type="heading" data-appearance="default" data-element="main">CONTACT US</h3><div data-content-type="text" data-appearance="default" data-element="main"><p class="MsoNormal">If you have any questions about this Agreement, the practices of Incredible Technologies Private Limited, please contact our grievance officer: IT_support@Trusterra.com</p></div></div></div></div></div></div><div data-content-type="row" data-appearance="contained" data-element="main"><div data-enable-parallax="0" data-parallax-speed="0.5" data-background-images="{}" data-background-type="image" data-video-loop="true" data-video-play-only-visible="true" data-video-lazy-load="true" data-video-fallback-src="" data-element="inner" data-pb-style="NM6HUNX"><div data-content-type="html" data-appearance="default" data-element="main"><style>
+.privacy-policy-cms h2 {
+    font-family: IBM Plex Sans;
+    font-weight: 500;
+    font-size: 62px;
+    line-height: normal;
+    letter-spacing: 0;
+    color: #000;
+    margin-block: 50px;
+    text-align: center;
+}
+.privacy-policy-cms h3 {
+    font-family: IBM Plex Sans;
+    font-weight: 500;
+    font-size: 25px;
+    line-height: normal;
+    letter-spacing: 0;
+    color: #535353;
+    margin-block: 30px 10px;
+}
+.privacy-policy-cms p {
+    font-family: IBM Plex Sans;
+}
+@media screen and (min-width:768px) and (max-width: 1440px) {
+  .row-contained-SFt.row-root-6mN.privacy-policy-cms {
+    padding-inline: 3rem;
+  }
+}
+@media (max-width: 767px) {
+  .row-contained-SFt.row-root-6mN.privacy-policy-cms {
+    padding-inline: 2rem;
+  }
+  .privacy-policy-cms h2 {
+    font-size: 35px;
+    margin-block: 30px;
+ }
+ .privacy-policy-cms h3 {
+    font-size: 20px;
+    margin-block: 20px 10px;
+ }
+}
+</style></div></div></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/logo-footer.png" alt="TrusTerra" /></div>
+          <p>India's First Used Electric Vehicle Marketplace. Connecting EV owners with verified dealers for a transparent, hassle-free selling experience.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/trusterra.in/" target="_blank" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Trusterra" target="_blank" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/company/trusterra/" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Sell Your EV</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/how-tt-works">How TT Works</a></li>
+            <li><a href="/faq">FAQ's</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/news">Media</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a href="tel:+919871063011">+91-9871063011</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a href="mailto:contact@trusterra.in">contact@trusterra.in</a></span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span><a href="https://wa.me/919871063011" target="_blank">WhatsApp Us</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>New Delhi, India</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 TrusTerra. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919871063011" target="_blank" class="whatsapp-float">
+    <img src="assets/whatsapp.svg" alt="WhatsApp" />
+  </a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

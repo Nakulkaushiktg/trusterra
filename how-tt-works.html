@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How TT Works – TrusTerra</title>
+  <meta name="description"
+    content="Learn how TrusTerra's TruEV Score™ quantifies EV health with battery health index, range reliability and residual life estimation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #0042BC;
+      --green: #02B93A;
+      --lime: #C7F02E;
+      --font: 'IBM Plex Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      color: #222;
+      overflow-x: hidden;
+      background: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      padding: 7px 24px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .top-bar a {
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-bar a img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    /* HEADER */
+    header {
+      background: #fff;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .10);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img {
+      height: 46px;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav ul li a {
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 6px;
+      color: #222;
+      transition: background .18s, color .18s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: #f0f6ff;
+      color: var(--blue);
+    }
+
+    nav ul li.cta-nav a {
+      background: var(--blue);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    nav ul li.cta-nav a:hover {
+      background: #0036a3;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #222;
+      border-radius: 2px;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: #fff;
+      z-index: 999;
+      padding: 12px 0 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav ul li a {
+      display: block;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* HERO BANNER */
+    .page-hero {
+      background: url('assets/hero-bg.png') center/cover no-repeat;
+      color: #111;
+      padding: 80px 10% 70px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(24px, 4vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .page-hero p {
+      font-size: 18px;
+      opacity: .85;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: #111;
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb a {
+      color: #111;
+      opacity: 1;
+    }
+
+    .breadcrumb span {
+      margin: 0 6px;
+    }
+
+    /* SHARED */
+    .section {
+      padding: 64px 5%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-alt {
+      padding: 64px 10%;
+      background: #f3f4f6;
+    }
+
+    .section-alt-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    h2.sec-heading {
+      font-size: 30px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 10px;
+      font-family: var(--font);
+    }
+
+    p.sec-sub {
+      font-size: 16px;
+      color: #4b5563;
+      margin-bottom: 40px;
+      line-height: 1.7;
+      max-width: 720px;
+    }
+
+    /* TRUEV SCORE */
+    .truev-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1280px;
+      margin: 0 auto 60px;
+    }
+
+    .truev-text h2 {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .truev-text p {
+      font-size: 16px;
+      color: #4b5563;
+      line-height: 1.75;
+      margin-bottom: 12px;
+    }
+
+    .truev-gif img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .truev-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* SCORE CARDS */
+    .score-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .score-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .09);
+      border-top: 4px solid var(--lime);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .score-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .13);
+    }
+
+    .score-card img {
+      height: 160px;
+      width: 100%;
+      object-fit: contain;
+      margin-bottom: 16px;
+      border-radius: 8px;
+    }
+
+    .score-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .score-card p {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 768px) {
+      .score-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* OFFERINGS */
+    .offerings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .offer-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .09);
+    }
+
+    .offer-box img.offer-hero {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      max-height: 220px;
+      object-fit: cover;
+    }
+
+    .offer-box h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .offer-box h3 span {
+      color: var(--blue);
+    }
+
+    .offer-box h3 em {
+      font-style: normal;
+      color: #111;
+      font-size: 14px;
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .feature-row:last-child {
+      border-bottom: none;
+    }
+
+    .feat-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .feat-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 4px;
+    }
+
+    .feat-text p {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .offerings-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 40px 20px;
+      }
+
+      .section-alt {
+        padding: 40px 20px;
+      }
+    }
+
+    /* CLOSING QUOTE */
+    .closing-quote {
+      background: var(--blue);
+      color: #fff;
+      padding: 48px 10%;
+      text-align: center;
+    }
+
+    .closing-quote p {
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 860px;
+      margin: 0 auto;
+      opacity: .9;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0b1a35;
+      color: rgba(255, 255, 255, .65);
+      padding: 56px 0 0;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-logo img {
+      height: 42px;
+      margin-bottom: 16px;
+      filter: brightness(10);
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 260px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, .7);
+      font-size: 14px;
+      transition: background .2s;
+    }
+
+    .social-link:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .55);
+    }
+
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .footer-contact-item i {
+      color: var(--green);
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
+    .footer-contact-item a {
+      color: rgba(255, 255, 255, .58);
+    }
+
+    .footer-contact-item a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+
+    /* WHATSAPP */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 58px;
+      height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
+      z-index: 9999;
+    }
+
+    .whatsapp-float img {
+      width: 32px;
+      height: 32px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="tel:+919871063011"><img src="assets/phone-icon.png" alt="phone" />+91-9871063011</a>
+    <a href="mailto:contact@trusterra.in"><img src="assets/email-icon.png" alt="email" />contact@trusterra.in</a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo"><img src="assets/logo.png" alt="TrusTerra" /></a>
+      <nav>
+        <ul>
+          <li><a href="/">Sell</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/how-tt-works" class="active">How TT Works</a></li>
+          <li><a href="/faq">FAQ's</a></li>
+          <li><a href="/contact-us">Contact us</a></li>
+          <li class="cta-nav"><a href="/join-the-revolution">Join the Revolution</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="/" onclick="toggleMenu()">Sell</a></li>
+      <li><a href="/about-us" onclick="toggleMenu()">About Us</a></li>
+      <li><a href="/how-tt-works" onclick="toggleMenu()">How TT Works</a></li>
+      <li><a href="/faq" onclick="toggleMenu()">FAQ's</a></li>
+      <li><a href="/contact-us" onclick="toggleMenu()">Contact us</a></li>
+      <li class="cta-nav"><a href="/join-the-revolution" onclick="toggleMenu()">Join the Revolution</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <h1>Quantifying EV Health with TruEV Score™</h1>
+    <p>India's first EV-specific scoring framework</p>
+  </div>
+
+  <!-- TRUEV SCORE SECTION -->
+  <div class="section">
+    <div class="truev-wrap">
+      <div class="truev-text">
+        <p>Electric vehicles naturally lose range over time due to battery aging, charging habits, and real-world usage.
+          While gradual degradation is expected, sudden drops in performance or inconsistent power delivery often
+          indicate deeper issues that affect resale value, refinancing, and operational reliability.</p>
+        <p>To solve this, TrusTerra created the <strong>TruEV Score™</strong> — India's first EV-specific scoring
+          framework for pre-owned electric 2- and 3-wheelers. It evaluates battery health, performance patterns, and
+          usage behavior to provide transparent, data-backed insights for accurate EV valuation and confident
+          decision-making.</p>
+        <p><strong>Electric vehicles need clear health evaluation, and the TruEV Score™ delivers reliable, data-driven
+            insights.</strong></p>
+      </div>
+      <div class="truev-gif">
+        <img src="https://www.trusterra.in/media/wysiwyg/meter_1_1__1.gif" alt="TruEV Score meter" loading="lazy" />
+      </div>
+    </div>
+
+    <h2 class="sec-heading">Smart Scores for Smarter Vehicle Decision</h2>
+    <p class="sec-sub">This proprietary system evaluates multiple data points to generate a standardized, trustable
+      score for each vehicle.</p>
+
+    <div class="score-cards">
+      <div class="score-card">
+        <img src="https://www.trusterra.in/media/wysiwyg/cha.png" alt="Battery Health Index" loading="lazy" />
+        <h3>Battery Health Index</h3>
+        <p>Evaluates State of Health, cycle count, and thermal history to deliver reliable, detailed, and accurate
+          insights into overall battery performance and longevity.</p>
+      </div>
+      <div class="score-card">
+        <img src="https://www.trusterra.in/media/wysiwyg/met.png" alt="Range Reliability" loading="lazy" />
+        <h3>Range Reliability</h3>
+        <p>Analyzes usage patterns, driving conditions, and terrain factors to determine consistent, predictable, and
+          trustworthy real-world range performance for electric vehicles.</p>
+      </div>
+      <div class="score-card">
+        <img src="https://www.trusterra.in/media/wysiwyg/sc.png" alt="Residual Life Estimation" loading="lazy" />
+        <h3>Residual Life Estimation</h3>
+        <p>Estimates remaining reliable life of battery and vehicle by analyzing key health indicators, degradation
+          trends, and real-world usage behavior accurately.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUSTERRA OFFERINGS -->
+  <div class="section-alt">
+    <div class="section-alt-inner">
+      <h2 class="sec-heading">TrusTerra Offerings</h2>
+      <p class="sec-sub">A comprehensive suite of EV assessment, scoring, and valuation solutions designed to bring
+        transparency and trust to the pre-owned EV ecosystem.</p>
+      <div class="offerings-grid">
+
+        <!-- For End Users -->
+        <div class="offer-box">
+          <img class="offer-hero"
+            src="https://www.trusterra.in/media/wysiwyg/WhatsApp_Image_2025-11-07_at_3.23.04_PM-modified_1_.png"
+            alt="For End Users" loading="lazy" />
+          <h3><span>For End Users</span> <em>TerraCash™</em></h3>
+          <div class="feature-row">
+            <img class="feat-icon" src="https://www.trusterra.in/media/.renditions/wysiwyg/cart.png" alt="" />
+            <div class="feat-text">
+              <h4>Instant Price Chart</h4>
+              <p>Know your EV's value in a Flash! Get a quick and accurate estimate right now with our easy-to-use app.
+              </p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <img class="feat-icon" src="https://www.trusterra.in/media/.renditions/wysiwyg/schedule.png" alt="" />
+            <div class="feat-text">
+              <h4>Schedule an Inspection</h4>
+              <p>Pick your time, we come to you! Schedule a convenient inspection at your preferred time and location.
+              </p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <img class="feat-icon" src="https://www.trusterra.in/media/.renditions/wysiwyg/simple.png" alt="" />
+            <div class="feat-text">
+              <h4>Simple Paperwork, Zero Hassle</h4>
+              <p>Easy docs, easy sale! We take care of the paperwork so you can relax.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- For Dealers -->
+        <div class="offer-box">
+          <img class="offer-hero" src="https://www.trusterra.in/media/wysiwyg/TT_1811_1_.png" alt="For Dealers"
+            loading="lazy" />
+          <h3><span>For Dealers</span> <em>TerraBid™</em></h3>
+          <div class="feature-row">
+            <img class="feat-icon" src="https://www.trusterra.in/media/.renditions/wysiwyg/report.png" alt="" />
+            <div class="feat-text">
+              <h4>Instant Price Check and Report</h4>
+              <p>Using TrusTerra's proprietary pricing engine capable of measuring EV specific battery health, range and
+                life.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <img class="feat-icon" src="https://www.trusterra.in/media/.renditions/wysiwyg/buy_1_.png" alt="" />
+            <div class="feat-text">
+              <h4>Buy with Trust</h4>
+              <p>Dealers can buy an EV through our TrusTerra deal or directly from walk-ins with trust and confidence on
+                vehicle value and remaining life.</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <img class="feat-icon" src="https://www.trusterra.in/media/.renditions/wysiwyg/fast.png" alt="" />
+            <div class="feat-text">
+              <h4>Fast and Secure Payment</h4>
+              <p>Fast cash for your EV! Receive prompt and safe payment once the sale is complete.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING QUOTE -->
+  <div class="closing-quote">
+    <p>Our scoring engine, built on the synthesis of empirical field data, real-time IoT telemetry, and a continuous
+      validation framework across diverse Indian conditions, assesses and scores every vehicle and certified battery to
+      prepare them for finance and resale, thereby bringing confidence, liquidity, and standardization to India's
+      circular EV economy.</p>
+  </div>
+
+  <!-- OUR PARTNERS SECTION -->
+  <section class="our-partners" style="padding: 48px 5%; background: #fff; border-top: 1px solid #e5e7eb;">
+    <h2 style="text-align: center; color: #0042BC; font-size: 18px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 36px;">Our Partners</h2>
+    <div style="position: relative; overflow: hidden;">
+      <div id="partnersTrackHTW" style="display: flex; align-items: center; gap: 48px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; padding: 8px 0;">
+        <img src="assets/partner-autovert.png" alt="Autovert" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-ecofy.png" alt="Ecofy" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-evfin.png" alt="ev.fin by Greaves" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-electricpe.png" alt="ElectricPe" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-oto.png" alt="OTO" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-trontek.png" alt="Trontek" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-autovert.png" alt="Autovert" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-ecofy.png" alt="Ecofy" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-evfin.png" alt="ev.fin by Greaves" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-electricpe.png" alt="ElectricPe" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-oto.png" alt="OTO" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+        <img src="assets/partner-trontek.png" alt="Trontek" style="flex: 0 0 auto; height: 44px; object-fit: contain;" />
+      </div>
+    </div>
+    <div style="display: flex; justify-content: center; gap: 12px; margin-top: 24px;">
+      <button onclick="document.getElementById('partnersTrackHTW').scrollBy({left:-280,behavior:'smooth'})" style="width:36px;height:36px;border-radius:50%;background:#02B93A;color:#fff;border:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;">&#8249;</button>
+      <button onclick="document.getElementById('partnersTrackHTW').scrollBy({left:280,behavior:'smooth'})" style="width:36px;height:36px;border-radius:50%;background:#02B93A;color:#fff;border:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;">&#8250;</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/logo-footer.png" alt="TrusTerra" /></div>
+          <p>India's First Used Electric Vehicle Marketplace. Connecting EV owners with verified dealers for a
+            transparent, hassle-free selling experience.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/trusterra.in/" target="_blank" class="social-link"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Trusterra" target="_blank" class="social-link"><i
+                class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/company/trusterra/" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Sell Your EV</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/how-tt-works">How TT Works</a></li>
+            <li><a href="/faq">FAQ's</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/news">Media</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a
+                href="tel:+919871063011">+91-9871063011</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a
+                href="mailto:contact@trusterra.in">contact@trusterra.in</a></span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span><a
+                href="https://wa.me/919871063011" target="_blank">WhatsApp Us</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>New Delhi, India</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 TrusTerra. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919871063011" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <img src="assets/whatsapp.svg" alt="WhatsApp" />
+  </a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+  </script>
+</body>
+
+</html>

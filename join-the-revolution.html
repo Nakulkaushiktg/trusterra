@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join the Revolution – TrusTerra</title>
+  <meta name="description" content="Join TrusTerra's growing network of EV dealers and partners. Be part of India's first trusted pre-owned EV ecosystem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --blue: #0042BC; --green: #02B93A; --font: 'IBM Plex Sans', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: #222; overflow-x: hidden; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* TOP BAR */
+    .top-bar { background: var(--blue); color: #fff; font-size: 13px; padding: 7px 24px; display: flex; justify-content: flex-end; align-items: center; gap: 28px; }
+    .top-bar a { color: #fff; display: flex; align-items: center; gap: 8px; }
+    .top-bar a img { width: 18px; height: 18px; object-fit: contain; }
+
+    /* HEADER */
+    header { background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.10); position: sticky; top: 0; z-index: 1000; }
+    .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .logo img { height: 46px; }
+    nav ul { display: flex; align-items: center; gap: 4px; }
+    nav ul li a { font-size: 14px; font-weight: 500; padding: 8px 13px; border-radius: 6px; color: #222; transition: background .18s, color .18s; }
+    nav ul li a:hover, nav ul li a.active { background: #f0f6ff; color: var(--blue); }
+    nav ul li.cta-nav a { background: var(--blue); color: #fff; padding: 9px 18px; border-radius: 8px; font-weight: 600; }
+    nav ul li.cta-nav a:hover { background: #0036a3; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #222; border-radius: 2px; }
+    .mobile-nav { display: none; position: fixed; top: 68px; left: 0; right: 0; background: #fff; z-index: 999; padding: 12px 0 20px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+    .mobile-nav.open { display: block; }
+    .mobile-nav ul li a { display: block; padding: 12px 24px; font-size: 15px; font-weight: 500; }
+    @media (max-width: 768px) { nav { display: none; } .hamburger { display: flex; } }
+
+    /* HERO */
+    .jtr-hero {
+      background: url('assets/hero-bg.png') center/cover no-repeat;
+      color: #111;
+      padding: 80px 5% 70px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .jtr-hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 700; line-height: 1.2; margin-bottom: 14px; }
+    .jtr-hero p { font-size: 18px; opacity: .85; max-width: 620px; line-height: 1.6; }
+
+    /* WHY PARTNER */
+    .why-section { padding: 60px 5%; background: #fff; }
+    .why-section h2 { font-size: 26px; font-weight: 700; color: #111; margin-bottom: 32px; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .why-card {
+      background: var(--blue);
+      border-radius: 16px;
+      overflow: hidden;
+      color: #fff;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,66,188,.25); }
+    .why-card img { width: 100%; display: block; object-fit: contain; background: var(--blue); }
+    .why-card-body { padding: 16px 20px 20px; }
+    .why-card-body p { font-size: 13px; line-height: 1.6; opacity: .85; }
+    @media (max-width: 900px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .why-grid { grid-template-columns: 1fr; } }
+
+    /* PARTNER TYPES */
+    .partner-types { background: #f3f4f6; }
+    .partner-type-row {
+      padding: 48px 5%;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .partner-type-row:last-child { border-bottom: none; }
+    .partner-type-row h2 { font-size: 24px; font-weight: 700; color: #111; margin-bottom: 8px; }
+    .partner-type-row p { font-size: 15px; color: #4b5563; line-height: 1.6; max-width: 700px; }
+
+    /* CTA */
+    .jtr-cta { padding: 64px 5%; background: #fff; }
+    .jtr-cta h2 { font-size: 26px; font-weight: 700; color: #111; margin-bottom: 8px; }
+    .jtr-cta .cta-sub { font-size: 15px; color: #4b5563; margin-bottom: 28px; }
+    .jtr-cta-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-green { background: var(--green); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 14px 32px; border-radius: 6px; transition: background .2s; }
+    .btn-green:hover { background: #019e30; }
+    .btn-outline-dark { border: 2px solid #222; color: #222; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 14px 32px; border-radius: 6px; transition: all .2s; }
+    .btn-outline-dark:hover { background: #222; color: #fff; }
+
+    /* PARTNERS CAROUSEL */
+    .partners-section { padding: 48px 5%; background: #fff; border-top: 1px solid #e5e7eb; }
+    .partners-section h2 { text-align: center; font-size: 18px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 36px; }
+    .partners-track-wrap { position: relative; overflow: hidden; }
+    .partners-track {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 8px 0;
+    }
+    .partners-track::-webkit-scrollbar { display: none; }
+    .partner-logo { flex: 0 0 auto; height: 44px; object-fit: contain; transition: opacity .2s; }
+    .partner-logo:hover { opacity: .8; }
+    .partners-nav { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+    .partners-nav button { width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: #fff; border: none; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+    .partners-nav button:hover { background: #019e30; }
+    .partners-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+    .partners-dots span { width: 8px; height: 8px; border-radius: 50%; background: #d1d5db; cursor: pointer; transition: background .2s; }
+    .partners-dots span.active { background: var(--blue); }
+
+    /* FOOTER */
+    footer { background: #0b1a35; color: rgba(255,255,255,.65); padding: 56px 0 0; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; padding-bottom: 40px; }
+    .footer-logo img { height: 42px; margin-bottom: 16px; filter: brightness(10); }
+    .footer-brand p { font-size: 13px; line-height: 1.8; max-width: 260px; }
+    .social-links { display: flex; gap: 12px; margin-top: 20px; }
+    .social-link { width: 36px; height: 36px; background: rgba(255,255,255,.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); font-size: 14px; transition: background .2s; }
+    .social-link:hover { background: var(--blue); color: #fff; }
+    .footer-col h4 { font-size: 13px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 16px; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,.55); }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-contact-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; font-size: 13px; }
+    .footer-contact-item i { color: var(--green); font-size: 14px; margin-top: 3px; }
+    .footer-contact-item a { color: rgba(255,255,255,.58); }
+    .footer-contact-item a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,.38); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 13px; color: rgba(255,255,255,.38); }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: 10px; text-align: center; } }
+
+    /* WHATSAPP */
+    .whatsapp-float { position: fixed; bottom: 28px; right: 28px; width: 58px; height: 58px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,.22); z-index: 9999; }
+    .whatsapp-float img { width: 32px; height: 32px; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="tel:+919871063011"><img src="assets/phone-icon.png" alt="phone" />+91-9871063011</a>
+    <a href="mailto:contact@trusterra.in"><img src="assets/email-icon.png" alt="email" />contact@trusterra.in</a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo"><img src="assets/logo.png" alt="TrusTerra" /></a>
+      <nav>
+        <ul>
+          <li><a href="/">Sell</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/how-tt-works">How TT Works</a></li>
+          <li><a href="/faq">FAQ's</a></li>
+          <li><a href="/contact-us">Contact us</a></li>
+          <li class="cta-nav"><a href="/join-the-revolution" class="active">Join the Revolution</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="/" onclick="toggleMenu()">Sell</a></li>
+      <li><a href="/about-us" onclick="toggleMenu()">About Us</a></li>
+      <li><a href="/how-tt-works" onclick="toggleMenu()">How TT Works</a></li>
+      <li><a href="/faq" onclick="toggleMenu()">FAQ's</a></li>
+      <li><a href="/contact-us" onclick="toggleMenu()">Contact us</a></li>
+      <li class="cta-nav"><a href="/join-the-revolution" onclick="toggleMenu()">Join the Revolution</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="jtr-hero">
+    <h1>Join the Revolution</h1>
+    <p>Be part of India's first trusted pre-owned EV ecosystem. Partner with TrusTerra and help build a transparent, data-backed future for electric mobility.</p>
+  </div>
+
+  <!-- WHY PARTNER WITH US -->
+  <section class="why-section">
+    <h2>Why Partner With Us?</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <img src="assets/jtr-01.jpg" alt="High-Growth Market" />
+        <div class="why-card-body">
+          <p>Used EVs are the next big wave — and we're leading it.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <img src="assets/jtr-02.jpg" alt="Data-Backed Sourcing" />
+        <div class="why-card-body">
+          <p>Every vehicle is vetted, verified, and road-ready.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <img src="assets/jtr-03.jpg" alt="Built for Bharat" />
+        <div class="why-card-body">
+          <p>Scalable solutions that work across urban and rural landscapes.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <img src="assets/jtr-04.jpg" alt="Support That Scales" />
+        <div class="why-card-body">
+          <p>From onboarding to after-sales, we've got your back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNER TYPES -->
+  <div class="partner-types">
+    <div class="partner-type-row">
+      <h2>Dealers</h2>
+      <p>Get access to trusted inventory, transparent pricing, and the tools you need to grow fast in a booming category.</p>
+    </div>
+    <div class="partner-type-row">
+      <h2>Investors</h2>
+      <p>Back a purpose-driven brand with strong unit economics, real market demand, and a vision for impact at scale.</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="jtr-cta">
+    <h2>Let's Move Forward. Together.</h2>
+    <p class="cta-sub">Partner with Trusterra and power the shift to smarter mobility.</p>
+    <div class="jtr-cta-btns">
+      <a href="/contact-us" class="btn-green">Become a Dealer</a>
+      <a href="/contact-us" class="btn-outline-dark">Invest in TrusTerra</a>
+    </div>
+  </div>
+
+  <!-- OUR PARTNERS -->
+  <div class="partners-section">
+    <h2>Our Partners</h2>
+    <div class="partners-track-wrap">
+      <div class="partners-track" id="partnersTrack">
+        <img class="partner-logo" src="assets/partner-autovert.png" alt="Autovert" />
+        <img class="partner-logo" src="assets/partner-ecofy.png" alt="Ecofy" />
+        <img class="partner-logo" src="assets/partner-evfin.png" alt="ev.fin by Greaves" />
+        <img class="partner-logo" src="assets/partner-electricpe.png" alt="ElectricPe" />
+        <img class="partner-logo" src="assets/partner-oto.png" alt="OTO" />
+        <img class="partner-logo" src="assets/partner-trontek.png" alt="Trontek" />
+        <!-- Duplicate for seamless loop -->
+        <img class="partner-logo" src="assets/partner-autovert.png" alt="Autovert" />
+        <img class="partner-logo" src="assets/partner-ecofy.png" alt="Ecofy" />
+        <img class="partner-logo" src="assets/partner-evfin.png" alt="ev.fin by Greaves" />
+        <img class="partner-logo" src="assets/partner-electricpe.png" alt="ElectricPe" />
+        <img class="partner-logo" src="assets/partner-oto.png" alt="OTO" />
+        <img class="partner-logo" src="assets/partner-trontek.png" alt="Trontek" />
+      </div>
+    </div>
+    <div class="partners-nav">
+      <button onclick="scrollPartners(-1)" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+      <button onclick="scrollPartners(1)" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/logo-footer.png" alt="TrusTerra" /></div>
+          <p>India's First Used Electric Vehicle Marketplace. Connecting EV owners with verified dealers for a transparent, hassle-free selling experience.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/trusterra.in/" target="_blank" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Trusterra" target="_blank" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/company/trusterra/" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Sell Your EV</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/how-tt-works">How TT Works</a></li>
+            <li><a href="/faq">FAQ's</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/news">Media</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a href="tel:+919871063011">+91-9871063011</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a href="mailto:contact@trusterra.in">contact@trusterra.in</a></span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span><a href="https://wa.me/919871063011" target="_blank">WhatsApp Us</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>New Delhi, India</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 TrusTerra. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919871063011" target="_blank" class="whatsapp-float">
+    <img src="assets/whatsapp.svg" alt="WhatsApp" />
+  </a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+    function scrollPartners(dir) {
+      const track = document.getElementById('partnersTrack');
+      track.scrollBy({ left: dir * 280, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

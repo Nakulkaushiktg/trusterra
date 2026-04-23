@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrusTerra – India's First Used Electric Vehicle Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #0042BC;
+      --green: #02B93A;
+      --dark: #111111;
+      --light-bg: #f7fbfe;
+      --teal-bg: #E3F5F7;
+      --font: 'IBM Plex Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ─── TOP CONTACT BAR ─── */
+    .top-bar {
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      padding: 7px 24px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .top-bar a {
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+    }
+
+    .top-bar a img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    .top-bar a:hover {
+      opacity: .82;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: #fff;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .10);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-inner {
+      max-width: 1724px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img {
+      height: 46px;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav ul li a {
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 13px;
+      border-radius: 6px;
+      color: #222;
+      white-space: nowrap;
+      transition: background .18s, color .18s;
+    }
+
+    nav ul li a:hover {
+      background: var(--light-bg);
+      color: var(--blue);
+    }
+
+    nav ul li.cta-nav a {
+      background: var(--blue);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    nav ul li.cta-nav a:hover {
+      background: #0036a3;
+    }
+
+    /* ─── HAMBURGER ─── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: #222;
+      border-radius: 2px;
+      transition: all .28s;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ─── MOBILE DRAWER ─── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .48);
+      z-index: 1500;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 272px;
+      height: 100vh;
+      background: #fff;
+      z-index: 2000;
+      padding: 80px 20px 24px;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, .16);
+      transform: translateX(100%);
+      transition: transform .3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-nav.open {
+      transform: translateX(0);
+    }
+
+    .mobile-nav ul li {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .mobile-nav ul li a {
+      display: block;
+      padding: 14px 4px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #222;
+      transition: color .15s;
+    }
+
+    .mobile-nav ul li a:hover {
+      color: var(--blue);
+    }
+
+    .mobile-nav ul li.cta-nav {
+      border-bottom: none;
+      margin-top: 18px;
+    }
+
+    .mobile-nav ul li.cta-nav a {
+      background: var(--blue);
+      color: #fff;
+      text-align: center;
+      padding: 13px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* ─── HERO BANNER ─── */
+    .hero {
+      position: relative;
+      min-height: 620px;
+      background: #001a6e;
+      overflow: visible;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('assets/hero-banner.png') center/cover no-repeat;
+    }
+
+    .hero-bg-mobile {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: url('assets/hero-banner-mobile.png') center/cover no-repeat;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1724px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-text {
+      color: #fff;
+      max-width: 540px;
+      padding: 60px 0;
+    }
+
+    .hero-city-panel {
+      position: absolute;
+      top: 22px;
+      right: 2rem;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px 20px 24px;
+      width: 380px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, .18);
+      z-index: 2;
+    }
+
+    .hero-city-panel h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .hero-city-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid #d1d9e6;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+    }
+
+    .hero-city-search svg {
+      flex-shrink: 0;
+      color: #888;
+    }
+
+    .hero-city-search input {
+      border: none;
+      outline: none;
+      font-size: 15px;
+      color: #333;
+      width: 100%;
+      font-family: var(--font);
+      background: transparent;
+    }
+
+    .hero-city-panel .cities-panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    .hero-city-panel .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .hero-city-panel .city-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 4px;
+      gap: 5px;
+    }
+
+    .hero-city-panel .city-card.active {
+      border-color: var(--blue);
+      box-shadow: 0 2px 12px rgba(0, 66, 188, 0.2);
+      background: #eef4ff;
+    }
+
+    .hero-city-panel .city-card-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+    }
+
+    .hero-city-panel .city-name {
+      font-size: 12px;
+    }
+
+    .hero-city-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #4b5563;
+      min-height: 16px;
+    }
+
+    .hero-text h1 {
+      font-family: 'andale mono', monospace, var(--font);
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      font-weight: 300;
+      opacity: .92;
+      margin-bottom: 0;
+      font-family: 'andale mono', monospace;
+    }
+
+    /* ─── YOUTUBE VIDEO SECTION ─── */
+    .home-video-section {
+      max-width: 1724px;
+      margin: 60px auto 0;
+      padding: 0 2rem;
+    }
+
+    .homeVideo {
+      position: relative;
+      width: 100%;
+      padding-top: min(56.25%, 600px);
+      background: #000;
+      overflow: hidden;
+      max-height: 600px;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, .15);
+    }
+
+    .homeVideo iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ─── EV SELL STEPS ─── */
+    .ev-sell-steps {
+      padding: 60px 20px 40px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .ev-sell-steps .section-title {
+      margin-bottom: 59px;
+    }
+
+    .ev-steps-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 80px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .ev-step {
+      flex: 1 1 200px;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ev-step img {
+      width: auto;
+      height: auto;
+      max-height: 200px;
+      object-fit: contain;
+      margin-bottom: 32px;
+    }
+
+    .ev-step h3 {
+      font-family: var(--font);
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 24px;
+      color: #000;
+      margin-bottom: 12px;
+    }
+
+    .ev-step p {
+      font-family: var(--font);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 26px;
+      color: #000;
+      max-width: 320px;
+      text-align: center;
+    }
+
+    .ev-step p strong {
+      font-weight: 500;
+    }
+
+    /* ─── WHY CHOOSE TRUSTERRA ─── */
+    .why-choose-trusterra {
+      background: var(--light-bg);
+      padding: 50px 20px;
+    }
+
+    .why-choose-trusterra .section-title {
+      margin-bottom: 40px;
+    }
+
+    .trust-features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 60px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .trust-feature {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 28px 20px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0, 66, 188, .06);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .trust-feature:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(0, 66, 188, .12);
+    }
+
+    .trust-feature img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 16px;
+    }
+
+    .trust-feature h3 {
+      font-family: var(--font);
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 24px;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .trust-feature p {
+      font-family: var(--font);
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 22px;
+      color: #555;
+      max-width: 320px;
+    }
+
+    /* ─── AI POWERED / STATS ─── */
+    .ai-powered-section {
+      background: var(--teal-bg);
+      padding: 60px 2rem;
+    }
+
+    .ai-powered-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .ai-powered-left {
+      flex: 1;
+    }
+
+    .ai-powered-left h2 {
+      font-family: var(--font);
+      font-weight: 500;
+      font-size: clamp(24px, 2.5vw, 36px);
+      line-height: 1.25;
+      color: var(--blue);
+      margin-bottom: 18px;
+    }
+
+    .ai-powered-left p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #444;
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+
+    .stats-container {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    .stats-container .stat {
+      background: rgb(27 127 204 / 14%);
+      padding: 24px 16px;
+      text-align: center;
+      color: #333;
+      border-radius: 20px;
+    }
+
+    .stat-number-val {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-number-val.coming-soon {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .stat .type {
+      font-size: 14px;
+      color: #444;
+      font-weight: 500;
+    }
+
+    .ai-powered-right {
+      flex-shrink: 0;
+      max-width: 420px;
+    }
+
+    .ai-powered-right img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      font-family: var(--font);
+      font-weight: 500;
+      font-size: 40px;
+      line-height: 50px;
+      letter-spacing: 0;
+      color: var(--blue);
+      text-align: center;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-section {
+      background: var(--light-bg);
+      padding: 60px 20px;
+    }
+
+    .testimonials-section .section-title {
+      margin-bottom: 40px;
+    }
+
+    .testimonials-track-wrap {
+      overflow: hidden;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .testimonials-track {
+      display: flex;
+      gap: 24px;
+      transition: transform .48s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .testimonial-card {
+      min-width: calc(50% - 12px);
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(0, 66, 188, .07);
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .testimonial-img {
+      flex-shrink: 0;
+      width: 140px;
+    }
+
+    .testimonial-img img {
+      width: 140px;
+      height: auto;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .testimonial-body {
+      flex: 1;
+    }
+
+    .testimonial-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 2px;
+    }
+
+    .testimonial-city {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-stars img {
+      height: 16px;
+      width: auto;
+      margin-bottom: 12px;
+    }
+
+    .testimonial-text {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.72;
+    }
+
+    .author-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .author-city {
+      font-size: 13px;
+      color: #777;
+      margin-top: 3px;
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .slider-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--blue);
+      background: #fff;
+      color: var(--blue);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: all .18s;
+    }
+
+    .slider-btn:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c5d4ee;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .slider-dot.active {
+      background: var(--blue);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* ─── CITIES ─── */
+    .cities-section {
+      background: var(--light-bg);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .cities-section .section-title {
+      margin-bottom: 8px;
+    }
+
+    .cities-subtitle {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 32px;
+    }
+
+    .cities-panel {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 680px;
+      margin: 0 auto;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, .07);
+    }
+
+    .cities-panel-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .city-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 1.5px solid #e8f0fb;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      background: #fff;
+    }
+
+    .city-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 2px 12px rgba(37, 99, 235, .13);
+      background: #f0f6ff;
+    }
+
+    .city-card-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .city-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+      text-align: center;
+    }
+
+    @media (max-width: 767px) {
+      .cities-panel {
+        padding: 20px 16px;
+      }
+
+      .cities-grid {
+        gap: 10px;
+      }
+
+      .city-card-img {
+        width: 58px;
+        height: 58px;
+      }
+    }
+
+    /* ─── FAQ ─── */
+    .faq-section {
+      background: #fff;
+      padding: 60px 20px;
+    }
+
+    .faq-section .section-title {
+      margin-bottom: 40px;
+    }
+
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border: 1px solid #e4ecf7;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 600;
+      color: #111;
+      text-align: left;
+      gap: 16px;
+      transition: background .15s;
+    }
+
+    .faq-question:hover {
+      background: var(--light-bg);
+    }
+
+    .faq-question.open {
+      background: var(--light-bg);
+      color: var(--blue);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: transform .28s;
+    }
+
+    .faq-question.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .35s ease;
+      padding: 0 24px;
+      font-size: 15px;
+      color: #555;
+      line-height: 1.72;
+    }
+
+    .faq-answer.open {
+      max-height: 300px;
+      padding: 0 24px 20px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0a0f1e;
+      color: #fff;
+      padding: 56px 24px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-logo img {
+      height: 42px;
+      margin-bottom: 16px;
+      filter: brightness(10);
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, .58);
+      line-height: 1.72;
+      max-width: 280px;
+      margin-bottom: 22px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      transition: all .18s;
+    }
+
+    .social-link:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 14px;
+      color: rgba(255, 255, 255, .58);
+      transition: color .15s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .footer-contact-item i {
+      color: var(--green);
+      font-size: 14px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .footer-contact-item span {
+      font-size: 14px;
+      color: rgba(255, 255, 255, .58);
+      line-height: 1.5;
+    }
+
+    .footer-contact-item a {
+      color: rgba(255, 255, 255, .58);
+    }
+
+    .footer-contact-item a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .38);
+      transition: color .15s;
+    }
+
+    .footer-bottom-links a:hover {
+      color: rgba(255, 255, 255, .8);
+    }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(37, 211, 102, .5);
+      transition: transform .2s;
+      animation: wpulse 2.5s infinite;
+    }
+
+    .whatsapp-float img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      animation: none;
+      box-shadow: 0 8px 32px rgba(37, 211, 102, .7);
+    }
+
+    @keyframes wpulse {
+
+      0%,
+      100% {
+        box-shadow: 0 6px 24px rgba(37, 211, 102, .5);
+      }
+
+      50% {
+        box-shadow: 0 6px 32px rgba(37, 211, 102, .8), 0 0 0 12px rgba(37, 211, 102, .1);
+      }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .trust-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-container {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .ai-powered-inner {
+        flex-direction: column;
+      }
+
+      .ai-powered-right {
+        max-width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-bg {
+        display: none;
+      }
+
+      .hero-bg-mobile {
+        display: block;
+      }
+
+      .hero-city-panel {
+        display: none;
+      }
+
+      .ev-steps-grid {
+        gap: 40px;
+      }
+
+      .ev-step {
+        max-width: 100%;
+      }
+
+      .ev-step img {
+        max-height: 130px;
+      }
+
+      .ev-step h3 {
+        font-size: 18px;
+      }
+
+      .ev-step p {
+        font-size: 15px;
+      }
+
+      .trust-features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-card {
+        min-width: 100%;
+        flex-direction: column;
+      }
+
+      .testimonial-img {
+        width: 100%;
+      }
+
+      .testimonial-img img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .section-title {
+        font-size: 32px !important;
+        line-height: 38px !important;
+      }
+
+      .homeVideo {
+        padding-top: 200px;
+        max-height: 200px;
+      }
+
+      .ev-sell-steps {
+        padding: 0 0 60px;
+      }
+
+      .ev-sell-steps .section-title {
+        margin-bottom: 30px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar {
+        justify-content: center;
+        font-size: 12px;
+        gap: 16px;
+      }
+
+      .stats-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media screen and (min-width: 992px) and (max-width: 1366px) {
+      .homeVideo {
+        padding-top: 400px;
+        max-height: 400px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="tel:+919871063011">
+      <img src="assets/phone-icon.png" alt="phone" />
+      +91-9871063011
+    </a>
+    <a href="mailto:contact@trusterra.in">
+      <img src="assets/email-icon.png" alt="email" />
+      contact@trusterra.in
+    </a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <img src="assets/logo.png" alt="TrusTerra" />
+      </a>
+      <nav>
+        <ul>
+          <li><a href="/">Sell</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/how-tt-works">How TT Works</a></li>
+          <li><a href="/faq">FAQ's</a></li>
+          <li><a href="/contact-us">Contact us</a></li>
+          <li class="cta-nav"><a href="/join-the-revolution">Join the Revolution</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <ul>
+      <li><a href="/" onclick="toggleMenu()">Sell</a></li>
+      <li><a href="/about-us" onclick="toggleMenu()">About Us</a></li>
+      <li><a href="/how-tt-works" onclick="toggleMenu()">How TT Works</a></li>
+      <li><a href="/faq" onclick="toggleMenu()">FAQ's</a></li>
+      <li><a href="/contact-us" onclick="toggleMenu()">Contact us</a></li>
+      <li class="cta-nav"><a href="/join-the-revolution" onclick="toggleMenu()">Join the Revolution</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <section class="hero" id="sell">
+    <div class="hero-bg"></div>
+    <div class="hero-bg-mobile"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>India's First Used<br />Electric Vehicle Marketplace</h1>
+        <p>Sell your EV for Best Price</p>
+      </div>
+      <div class="hero-city-panel">
+        <h3>Select Your City</h3>
+        <div class="hero-city-search">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input type="text" id="citySearchInput" placeholder="Search your city" />
+        </div>
+        <p class="cities-panel-title" id="popularCitiesTitle">Popular Cities</p>
+        <div class="cities-grid" id="heroCitiesGrid"></div>
+        <p class="hero-city-status" id="heroCityStatus">Loading cities...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUTUBE VIDEO -->
+  <div class="home-video-section">
+    <div class="homeVideo">
+      <iframe
+        src="https://www.youtube.com/embed/jRFW5eWnvFc?autoplay=1&loop=1&playlist=jRFW5eWnvFc&controls=1&modestbranding=1&showinfo=0&rel=0&mute=1"
+        frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="TrusTerra Video">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- SELL YOUR EV FROM HOME – 4 STEPS -->
+  <section class="ev-sell-steps">
+    <h2 class="section-title">Sell Your EV From Home</h2>
+    <div class="ev-steps-grid">
+      <div class="ev-step">
+        <img src="assets/ev_way_1.jpg" alt="Instant Price Check" />
+        <h3>Instant Price Check</h3>
+        <p><strong>Know Your EV's Value in a Flash!</strong> Get a quick and accurate estimate right now with our
+          easy-to-use tool.</p>
+      </div>
+      <div class="ev-step">
+        <img src="assets/ev_way_2.jpg" alt="Schedule an Inspection" />
+        <h3>Schedule an Inspection</h3>
+        <p><strong>Pick Your Time, We Come to You!</strong> Schedule a convenient inspection at your preferred time and
+          location.</p>
+      </div>
+      <div class="ev-step">
+        <img src="assets/ev_way_3.jpg" alt="Simple Paperwork, Zero Hassle" />
+        <h3>Simple Paperwork, Zero Hassle</h3>
+        <p><strong>Easy Docs, Easy Sale!</strong> We take care of the paperwork so you can relax.</p>
+      </div>
+      <div class="ev-step">
+        <img src="assets/ev_way_4.jpg" alt="Fast &amp; Secure Payment" />
+        <h3>Fast &amp; Secure Payment</h3>
+        <p><strong>Fast Cash for Your EV!</strong> Receive prompt and safe payment once the sale is complete.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE TRUSTERRA -->
+  <section class="why-choose-trusterra">
+    <h2 class="section-title">Why Choose TrusTerra?</h2>
+    <div class="trust-features-grid">
+      <div class="trust-feature">
+        <img src="assets/682f8cde14f669b99bcf4363b24d14a1eaadd1a8_1_.png" alt="Selling Made Simple" />
+        <h3>Selling Made Simple</h3>
+        <p>Only EV Focused Buying and Selling Marketplace. No ICE, No Distractions.</p>
+      </div>
+      <div class="trust-feature">
+        <img src="assets/d00b6e6d445f8381b99f59cd7c77f168217601a7_1_.png" alt="Smart Pricing" />
+        <h3>Smart Pricing</h3>
+        <p>AI Driven Fair market value accounting EV specific functions including battery, software and range. Not Just
+          Age of vehicle.</p>
+      </div>
+      <div class="trust-feature">
+        <img src="assets/886d01cd7bd811bc99e87b003974fee960472191.png" alt="At-Home Inspection" />
+        <h3>At-Home Inspection</h3>
+        <p>Pick your time, we come to you.</p>
+      </div>
+      <div class="trust-feature">
+        <img src="assets/73d45f6bb35417af7260e8389c6046a4654537d3.png" alt="RC Transfer" />
+        <h3>RC Transfer? Relax, We Got It</h3>
+        <p>Hassle-free ownership transfer.</p>
+      </div>
+      <div class="trust-feature">
+        <img src="assets/216da245a9c6f3c45c5e36fab21a95f926f8e040.png" alt="Clear Transaction" />
+        <h3>Clear Transaction</h3>
+        <p>Secure sale, documented.</p>
+      </div>
+      <div class="trust-feature">
+        <img src="assets/f86ab23e79f5ffc065d262c970ee01a579ffde3b.png" alt="Swift &amp; Reliable Payments" />
+        <h3>Swift &amp; Reliable Payments</h3>
+        <p>Fast. Secure Payments.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- AI POWERED / STATS -->
+  <section class="ai-powered-section" id="stats">
+    <div class="ai-powered-inner">
+      <div class="ai-powered-left">
+        <h2>The AI Powered Difference: Transparent Valuation. Complete Trust</h2>
+        <p>Anchored in AI-Driven Models. Our seamless process for Pre-Owned Electric Vehicles &amp; Batteries guarantees
+          transparency in valuation with over 200 data points. Every step, from inspection to final offer, is designed
+          to build complete trust for both buyers and sellers.</p>
+        <div class="stats-container">
+          <div class="stat">
+            <div class="stat-number-val counter-el" data-target="500">0</div>
+            <div class="type">Customers</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number-val coming-soon">Coming<br />Soon</div>
+            <div class="type">Listings</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number-val counter-el" data-target="150">0</div>
+            <div class="type">Dealers</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number-val counter-el" data-target="4">0</div>
+            <div class="type">Cities</div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-powered-right">
+        <img src="assets/Valuation_1_1_.png" alt="AI Valuation" />
+      </div>
+    </div>
+  </section>
+
+  <!-- HAPPY CUSTOMERS / TESTIMONIALS -->
+  <section class="testimonials-section" id="testimonials">
+    <h2 class="section-title">Happy Customers!</h2>
+    <div class="testimonials-track-wrap">
+      <div class="testimonials-track" id="testimonialsTrack">
+
+        <div class="testimonial-card">
+          <div class="testimonial-img">
+            <img src="assets/Mask_group_4.png" alt="Mr. Sekhar" />
+          </div>
+          <div class="testimonial-body">
+            <div class="testimonial-name">Mr.Sekhar</div>
+            <div class="testimonial-city">Chennai</div>
+            <div class="testimonial-stars"><img src="assets/Group_10900.png" alt="5 stars" /></div>
+            <p class="testimonial-text">Though I had a problem in communicating, trusterra team made it simple to sell
+              my vehicle and provided me the best price</p>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-img">
+            <img src="assets/Mask_group_5.png" alt="Mr. Sonu" />
+          </div>
+          <div class="testimonial-body">
+            <div class="testimonial-name">Mr. Sonu</div>
+            <div class="testimonial-city">Gurgaon</div>
+            <div class="testimonial-stars"><img src="assets/Group_10900.png" alt="5 stars" /></div>
+            <p class="testimonial-text">Purely professional. Technician arrived on time, explained the technical process
+              which goes behind the inspection and algorithm which gives the pricing. I have to to say impressive.</p>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-img">
+            <img src="assets/Mask_group_4.png" alt="Mr. Sekhar" />
+          </div>
+          <div class="testimonial-body">
+            <div class="testimonial-name">Mr.Sekhar</div>
+            <div class="testimonial-city">Chennai</div>
+            <div class="testimonial-stars"><img src="assets/Group_10900.png" alt="5 stars" /></div>
+            <p class="testimonial-text">Though I had a problem in communicating, trusterra team made it simple to sell
+              my vehicle and provided me the best price</p>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-img">
+            <img src="assets/Mask_group_5.png" alt="Mr. Sonu" />
+          </div>
+          <div class="testimonial-body">
+            <div class="testimonial-name">Mr. Sonu</div>
+            <div class="testimonial-city">Gurgaon</div>
+            <div class="testimonial-stars"><img src="assets/Group_10900.png" alt="5 stars" /></div>
+            <p class="testimonial-text">Purely professional. Technician arrived on time, explained the technical process
+              which goes behind the inspection and algorithm which gives the pricing. I have to to say impressive.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slide(-1)" aria-label="Previous"><i
+          class="fa-solid fa-chevron-left"></i></button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" onclick="slide(1)" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </section>
+
+  <!-- CITIES WE SERVE -->
+
+
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="assets/logo-footer.png" alt="TrusTerra" />
+          </div>
+          <p>India's First Used Electric Vehicle Marketplace. Connecting EV owners with verified dealers for a
+            transparent, hassle-free selling experience.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/trusterra.in/" target="_blank" class="social-link"
+              aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Trusterra" target="_blank" class="social-link" aria-label="YouTube"><i
+                class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/company/trusterra/" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Sell Your EV</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/how-tt-works">How TT Works</a></li>
+            <li><a href="/faq">FAQ's</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/news">Media</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span><a href="tel:+919871063011">+91-9871063011</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span><a href="mailto:contact@trusterra.in">contact@trusterra.in</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span><a href="https://wa.me/919871063011" target="_blank">WhatsApp Us</a></span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>New Delhi, India</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 TrusTerra. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/919871063011" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <img src="assets/whatsapp.svg" alt="WhatsApp" />
+  </a>
+
+  <script>
+    /* ── Mobile Menu ── */
+    function toggleMenu() {
+      const hbg = document.getElementById('hamburger');
+      const nav = document.getElementById('mobileNav');
+      const overlay = document.getElementById('overlay');
+      hbg.classList.toggle('open');
+      nav.classList.toggle('open');
+      overlay.classList.toggle('open');
+      document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+    }
+
+    /* ── Counter Animation ── */
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1800;
+      const startTime = performance.now();
+      const update = (currentTime) => {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const suffix = target >= 100 || target === 4 ? (target === 4 ? '' : '+') : '+';
+        el.textContent = Math.floor(eased * target) + (progress < 1 ? '' : suffix);
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+
+    const statsSection = document.querySelector('.ai-powered-section');
+    if (statsSection) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            document.querySelectorAll('.counter-el').forEach(el => {
+              const target = parseInt(el.dataset.target, 10);
+              const suffix = target >= 100 ? '+' : (target === 500 ? '+' : '');
+              animateCounter(el);
+              const finalVal = () => { el.textContent = target + (target >= 4 ? (target > 4 ? '+' : '') : '+'); };
+              setTimeout(finalVal, 1900);
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      observer.observe(statsSection);
+    }
+
+    /* ── Testimonial Slider ── */
+    let slideIndex = 0;
+    const track = document.getElementById('testimonialsTrack');
+    const dotsContainer = document.getElementById('sliderDots');
+    const cards = track ? Array.from(track.querySelectorAll('.testimonial-card')) : [];
+    let perView = () => window.innerWidth <= 767 ? 1 : 2;
+    let autoSlide;
+
+    function totalSlides() { return Math.ceil(cards.length / perView()); }
+
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides(); i++) {
+        const d = document.createElement('div');
+        d.className = 'slider-dot' + (i === slideIndex ? ' active' : '');
+        d.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(d);
+      }
+    }
+
+    function goToSlide(i) {
+      slideIndex = Math.max(0, Math.min(i, totalSlides() - 1));
+      const cardW = cards[0] ? cards[0].offsetWidth + 24 : 0;
+      track.style.transform = `translateX(-${slideIndex * cardW * perView()}px)`;
+      buildDots();
+    }
+
+    function slide(dir) {
+      const next = slideIndex + dir;
+      goToSlide(next < 0 ? totalSlides() - 1 : next >= totalSlides() ? 0 : next);
+    }
+
+    function startAuto() {
+      clearInterval(autoSlide);
+      autoSlide = setInterval(() => slide(1), 5000);
+    }
+
+    window.addEventListener('resize', () => { slideIndex = 0; goToSlide(0); });
+    buildDots();
+    startAuto();
+
+    document.querySelectorAll('.slider-btn').forEach(btn => {
+      btn.addEventListener('click', startAuto);
+    });
+
+    /* ── FAQ Accordion ── */
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const isOpen = btn.classList.contains('open');
+      document.querySelectorAll('.faq-question.open').forEach(q => {
+        q.classList.remove('open');
+        q.nextElementSibling.classList.remove('open');
+      });
+      if (!isOpen) {
+        btn.classList.add('open');
+        answer.classList.add('open');
+      }
+    }
+
+    /* ── City + GraphQL flow ── */
+    const GRAPHQL_URL = '/api/graphql';
+    const MEDIA_BASE = 'https://www.trusterra.in/media/';
+    const citySearchInput = document.getElementById('citySearchInput');
+    const heroCitiesGrid = document.getElementById('heroCitiesGrid');
+    const popularCitiesTitle = document.getElementById('popularCitiesTitle');
+    const heroCityStatus = document.getElementById('heroCityStatus');
+    const heroPanelH3 = document.querySelector('.hero-city-panel h3');
+    const heroSearchBox = document.querySelector('.hero-city-search');
+
+    /* Local city image assets */
+    const CITY_ASSET_IMGS = {
+      'delhi ncr': 'assets/delhi.jpg', 'delhi': 'assets/delhi.jpg',
+      'mumbai': 'assets/mumbai.jpg', 'bangalore': 'assets/bangalore.jpg',
+      'bengaluru': 'assets/bangalore.jpg', 'hyderabad': 'assets/hyderabad.jpg',
+      'chennai': 'assets/chennai.jpg', 'kolkata': 'assets/kolkata.jpg',
+      'ahmedabad': 'assets/ahmedabad.jpg', 'jaipur': 'assets/jaipur.jpg',
+      'patna': 'assets/patna.jpg', 'noida': 'assets/delhi.jpg',
+      'gurugram': 'assets/delhi.jpg', 'gurgaon': 'assets/delhi.jpg',
+    };
+
+    const MODEL_ASSET_IMGS = {
+      'ather': 'assets/ather.png',
+      'ola': 'assets/ola.png',
+      'tvs': 'assets/tvs.png',
+      'bajaj': 'assets/bajaj.png'
+    };
+
+    const flowState = {
+      step: 'city',
+      cities: [], filteredCities: [], selectedCity: null,
+      userTypes: [], selectedUserType: null,
+      oems: [], selectedOem: null,
+      models: [], selectedModel: null,
+      years: [], selectedYear: null,
+      variants: [], selectedVariant: null,
+    };
+
+    function makeCityPlaceholder(name) {
+      const label = String(name || 'City').trim() || 'City';
+      const initials = label
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join('');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f4ecf"/><stop offset="100%" stop-color="#02B93A"/></linearGradient></defs><rect width="96" height="96" rx="14" fill="url(#g)"/><text x="48" y="56" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">${initials || 'C'}</text></svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    function getCityImage(city) {
+      // If given a city object, try the API-provided image first (green monument SVGs)
+      if (city && typeof city === 'object' && city.cityimage) {
+        return mediaUrl(city.cityimage);
+      }
+      const name = typeof city === 'object' ? (city.cityname || '') : String(city || '');
+      if (!name) return makeCityPlaceholder('City');
+      const key = name.toLowerCase().trim();
+      // Fallback to local assets
+      for (const [k, v] of Object.entries(CITY_ASSET_IMGS)) {
+        if (key === k || key.startsWith(k) || k.startsWith(key.split(' ')[0])) return v;
+      }
+      return makeCityPlaceholder(name);
+    }
+
+    function mediaUrl(path) {
+      if (!path) return '';
+      return path.startsWith('http') ? path : MEDIA_BASE + path;
+    }
+
+    /* Safe global fallback for img onerror in brand/model cards */
+    window._imgFallback = function (img, name) {
+      img.onerror = null;
+      img.style.display = 'none';
+      const span = document.createElement('span');
+      span.style.cssText = 'font-size:28px;font-weight:700;color:#0042BC;';
+      const words = String(name || '?').trim().split(/\s+/);
+      span.textContent = words.slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+      img.parentNode.insertBefore(span, img.nextSibling);
+    };
+
+    /* ── Back button ── */
+    function initBackBtn() {
+      if (document.getElementById('flowBackBtn')) return;
+      const btn = document.createElement('button');
+      btn.id = 'flowBackBtn';
+      btn.innerHTML = '&#8592; Back';
+      btn.style.cssText = 'display:none;background:none;border:none;font-size:13px;font-weight:600;color:#0042BC;cursor:pointer;font-family:var(--font);padding:0;margin-bottom:6px;';
+      btn.onclick = goBack;
+      heroPanelH3.insertAdjacentElement('afterend', btn);
+    }
+
+    const STEPS = ['city', 'usertype', 'oem', 'model', 'year', 'variant', 'contact'];
+    function setStep(step) {
+      flowState.step = step;
+      const backBtn = document.getElementById('flowBackBtn');
+      if (step === 'city') {
+        heroPanelH3.textContent = 'Select Your City';
+        heroSearchBox.style.display = '';
+        if (backBtn) backBtn.style.display = 'none';
+      } else {
+        heroSearchBox.style.display = 'none';
+        if (backBtn) backBtn.style.display = 'inline-block';
+      }
+      const form = document.getElementById('sellContactForm');
+      if (step !== 'contact') {
+        heroCitiesGrid.style.display = '';
+        if (form) form.remove();
+      }
+    }
+
+    function goBack() {
+      const idx = STEPS.indexOf(flowState.step);
+      if (idx <= 0) return;
+      const prev = STEPS[idx - 1];
+      if (prev === 'city') { setStep('city'); renderCityCards(); heroCityStatus.textContent = 'Select a city to get started.'; }
+      else if (prev === 'usertype') showUserTypes();
+      else if (prev === 'oem') showOems();
+      else if (prev === 'model') showModels();
+      else if (prev === 'year') showYears();
+      else if (prev === 'variant') showVariants();
+    }
+
+    function showLoading(label) {
+      popularCitiesTitle.textContent = label;
+      heroCitiesGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:16px;color:#888;font-size:13px;">Loading…</div>';
+    }
+
+    async function gqlRequest(query, variables) {
+      const response = await fetch(GRAPHQL_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, variables })
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      if (payload.errors && payload.errors.length) {
+        throw new Error(payload.errors.map((err) => err.message).join(', '));
+      }
+      return payload.data;
+    }
+
+    function cityCardTemplate(city) {
+      const name = city.cityname || 'Unknown';
+      const isActive = flowState.selectedCity && String(flowState.selectedCity.city_id) === String(city.city_id);
+      const imgSrc = getCityImage(city);
+      const fallback = getCityImage(name);
+      return `<div class="city-card${isActive ? ' active' : ''}" data-city-id="${city.city_id}">
+      <img class="city-card-img" src="${imgSrc}" alt="${name}" onerror="this.onerror=null;this.src='${fallback}'" />
+      <span class="city-name">${name}</span>
+    </div>`;
+    }
+
+    function renderCityCards() {
+      const rows = flowState.filteredCities;
+      heroCitiesGrid.innerHTML = rows.map(cityCardTemplate).join('');
+      popularCitiesTitle.textContent = `Popular Cities (${rows.length})`;
+
+      heroCitiesGrid.querySelectorAll('.city-card').forEach((card) => {
+        card.addEventListener('click', async () => {
+          const cityId = card.getAttribute('data-city-id');
+          const city = flowState.cities.find((item) => String(item.city_id) === String(cityId));
+          if (!city) return;
+          await onCitySelect(city);
+        });
+      });
+    }
+
+    async function loadCities() {
+      heroCityStatus.textContent = 'Loading cities…';
+      let data;
+      try {
+        data = await gqlRequest(`query { getCityList { city_id cityname enable popular cityimage } }`);
+      } catch (e) {
+        data = await gqlRequest(`query { getCityList { city_id cityname enable popular } }`);
+      }
+      const list = Array.isArray(data.getCityList) ? data.getCityList : [];
+      const enabled = list.filter(c => c && c.enable !== false);
+      // Sort: popular cities first, then the rest
+      const popular = enabled.filter(c => c.popular === true || c.popular === 1 || c.popular === 'true' || c.popular === '1');
+      const rest = enabled.filter(c => !popular.includes(c));
+      flowState.cities = enabled;
+      flowState.filteredCities = [...popular, ...rest].slice(0, 9);
+      renderCityCards();
+      heroCityStatus.textContent = 'Select your city to get started.';
+    }
+
+    /* ── STEP: UserType (Consumer / Dealer) ── */
+    async function onCitySelect(city) {
+      flowState.selectedCity = city;
+      renderCityCards();
+      setStep('usertype');
+      showLoading('You are a…');
+      heroCityStatus.textContent = `Loading options for ${city.cityname}…`;
+      try {
+        const res = await gqlRequest(`query { getUserTypeList { usertype_id type_name type_label enable } }`);
+        flowState.userTypes = (Array.isArray(res.getUserTypeList) ? res.getUserTypeList : []).filter(t => t && t.enable !== false);
+        showUserTypes();
+      } catch (e) {
+        // Fallback: skip user-type step and go straight to brands
+        flowState.userTypes = [];
+        loadOems();
+      }
+    }
+
+    function showUserTypes() {
+      setStep('usertype');
+      heroPanelH3.textContent = 'You are a…';
+      popularCitiesTitle.textContent = `Selling from ${flowState.selectedCity.cityname}`;
+      const icons = { consumer: '🧑', dealer: '🏪', individual: '🧑', corporate: '🏢' };
+      heroCitiesGrid.innerHTML = flowState.userTypes.map(t => {
+        const label = t.type_label || t.type_name || 'User';
+        const icon = icons[label.toLowerCase()] || icons[(t.type_name || '').toLowerCase()] || '👤';
+        const active = flowState.selectedUserType && String(flowState.selectedUserType.usertype_id) === String(t.usertype_id);
+        return `<div class="city-card${active ? ' active' : ''}" data-id="${t.usertype_id}" style="padding:14px 6px;">
+        <span style="font-size:32px;">${icon}</span>
+        <span class="city-name" style="font-size:13px;font-weight:600;">${label}</span>
+      </div>`;
+      }).join('');
+      heroCityStatus.textContent = 'Select how you are selling.';
+      heroCitiesGrid.querySelectorAll('.city-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const ut = flowState.userTypes.find(t => String(t.usertype_id) === card.getAttribute('data-id'));
+          if (ut) { flowState.selectedUserType = ut; loadOems(); }
+        });
+      });
+    }
+
+    /* ── STEP: OEM/Brand ── */
+    async function loadOems() {
+      setStep('oem');
+      showLoading('Select Brand');
+      heroCityStatus.textContent = `Loading brands…`;
+      try {
+        const res = await gqlRequest(`query { getOemList { oem_id oemname oemlogo } }`);
+        flowState.oems = Array.isArray(res.getOemList) ? res.getOemList : [];
+        showOems();
+      } catch (e) { heroCityStatus.textContent = 'Failed to load brands. Please try again.'; }
+    }
+
+    function showOems() {
+      setStep('oem');
+      heroPanelH3.textContent = 'Select Brand';
+      popularCitiesTitle.textContent = `Available in ${flowState.selectedCity.cityname}`;
+      heroCitiesGrid.innerHTML = flowState.oems.map(oem => {
+        const img = mediaUrl(oem.oemlogo);
+        const active = flowState.selectedOem && String(flowState.selectedOem.oem_id) === String(oem.oem_id);
+        const imgTag = img
+          ? `<img class="city-card-img" src="${img}" alt="${oem.oemname}" style="object-fit:contain;padding:4px;" onerror="window._imgFallback(this,'${oem.oemname.replace(/'/g, '&#39;')}')" />`
+          : `<span style="font-size:26px;font-weight:700;color:#0042BC;">${(oem.oemname || '?').split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join('')}</span>`;
+        return `<div class="city-card${active ? ' active' : ''}" data-id="${oem.oem_id}">
+        ${imgTag}
+        <span class="city-name">${oem.oemname}</span>
+      </div>`;
+      }).join('');
+      heroCityStatus.textContent = 'Choose your EV brand.';
+      heroCitiesGrid.querySelectorAll('.city-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const oem = flowState.oems.find(o => String(o.oem_id) === card.getAttribute('data-id'));
+          if (oem) { flowState.selectedOem = oem; onOemSelect(oem); }
+        });
+      });
+    }
+
+    /* ── STEP: Model ── */
+    async function onOemSelect(oem) {
+      setStep('model');
+      showLoading('Select Model');
+      heroCityStatus.textContent = `Loading ${oem.oemname} models…`;
+      try {
+        let res;
+        res = await gqlRequest(`query GetModel($oem_id:Int!){modelData(oem_id:$oem_id){model_id modelname}}`, { oem_id: Number(oem.oem_id) });
+        flowState.models = Array.isArray(res.modelData) ? res.modelData : [];
+        showModels();
+      } catch (e) { heroCityStatus.textContent = 'Failed to load models.'; }
+    }
+
+    function showModels() {
+      setStep('model');
+      heroPanelH3.textContent = 'Select Model';
+      popularCitiesTitle.textContent = `${flowState.selectedOem.oemname} Models`;
+      heroCitiesGrid.innerHTML = flowState.models.map(m => {
+        const img = mediaUrl(m.modelimage);
+        const active = flowState.selectedModel && String(flowState.selectedModel.model_id) === String(m.model_id);
+        const imgTag = img
+          ? `<img class="city-card-img" src="${img}" alt="${m.modelname}" style="object-fit:contain;padding:4px;" onerror="window._imgFallback(this,'${m.modelname.replace(/'/g, '&#39;')}')" />`
+          : `<span style="font-size:22px;font-weight:700;color:#0042BC;">${(m.modelname || '?').trim().split(/\s+/).slice(0, 2).map(w => w ? w[0].toUpperCase() : '').join('')}</span>`;
+        return `<div class="city-card${active ? ' active' : ''}" data-id="${m.model_id}">
+        ${imgTag}
+        <span class="city-name">${m.modelname}</span>
+      </div>`;
+      }).join('');
+      heroCityStatus.textContent = 'Choose your EV model.';
+      heroCitiesGrid.querySelectorAll('.city-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const model = flowState.models.find(m => String(m.model_id) === card.getAttribute('data-id'));
+          if (model) { flowState.selectedModel = model; onModelSelect(model); }
+        });
+      });
+    }
+
+    /* ── STEP: Year ── */
+    async function onModelSelect(model) {
+      setStep('year');
+      showLoading('Select Year');
+      heroCityStatus.textContent = `Loading years for ${model.modelname}…`;
+      try {
+        const res = await gqlRequest(
+          `query GetYear($oem_id:Int,$model_id:Int){yearData(oem_id:$oem_id,model_id:$model_id){year_id year}}`,
+          { oem_id: Number(flowState.selectedOem.oem_id), model_id: Number(model.model_id) }
+        );
+        flowState.years = Array.isArray(res.yearData) ? res.yearData : [];
+        showYears();
+      } catch (e) { heroCityStatus.textContent = 'Failed to load years.'; }
+    }
+
+    function showYears() {
+      setStep('year');
+      heroPanelH3.textContent = 'Select Year';
+      popularCitiesTitle.textContent = `${flowState.selectedModel.modelname} — Purchase Year`;
+      heroCitiesGrid.innerHTML = flowState.years.map(y => {
+        const active = flowState.selectedYear && String(flowState.selectedYear.year_id) === String(y.year_id);
+        return `<div class="city-card${active ? ' active' : ''}" data-id="${y.year_id}" style="justify-content:center;">
+        <span style="font-size:20px;font-weight:700;color:#0042BC;">${y.year}</span>
+      </div>`;
+      }).join('');
+      heroCityStatus.textContent = 'Choose year of purchase.';
+      heroCitiesGrid.querySelectorAll('.city-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const yr = flowState.years.find(y => String(y.year_id) === card.getAttribute('data-id'));
+          if (yr) { flowState.selectedYear = yr; onYearSelect(yr); }
+        });
+      });
+    }
+
+    /* ── STEP: Variant ── */
+    async function onYearSelect(yr) {
+      setStep('variant');
+      showLoading('Select Variant');
+      heroCityStatus.textContent = `Loading variants…`;
+      try {
+        const res = await gqlRequest(
+          `query GetVariant($oem_id:Int,$model_id:Int,$year_id:Int){variant(oem_id:$oem_id,model_id:$model_id,year_id:$year_id){variant_id variantname}}`,
+          { oem_id: Number(flowState.selectedOem.oem_id), model_id: Number(flowState.selectedModel.model_id), year_id: Number(yr.year_id) }
+        );
+        flowState.variants = Array.isArray(res.variant) ? res.variant : [];
+        showVariants();
+      } catch (e) { heroCityStatus.textContent = 'Failed to load variants.'; }
+    }
+
+    function showVariants() {
+      setStep('variant');
+      heroPanelH3.textContent = 'Select Variant';
+      popularCitiesTitle.textContent = `${flowState.selectedModel.modelname} Variants`;
+      heroCitiesGrid.innerHTML = flowState.variants.map(v => {
+        const active = flowState.selectedVariant && String(flowState.selectedVariant.variant_id) === String(v.variant_id);
+        return `<div class="city-card${active ? ' active' : ''}" data-id="${v.variant_id}" style="padding:10px 4px;">
+        <span class="city-name" style="font-size:11px;text-align:center;">${v.variantname}</span>
+      </div>`;
+      }).join('');
+      heroCityStatus.textContent = 'Choose your variant.';
+      heroCitiesGrid.querySelectorAll('.city-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const vari = flowState.variants.find(v => String(v.variant_id) === card.getAttribute('data-id'));
+          if (vari) { flowState.selectedVariant = vari; showContactForm(); }
+        });
+      });
+    }
+
+    /* ── STEP: Contact ── */
+    function showContactForm() {
+      setStep('contact');
+      heroPanelH3.textContent = 'Get Your Best Price';
+      popularCitiesTitle.textContent = '';
+      heroCitiesGrid.style.display = 'none';
+      heroCityStatus.textContent = '';
+      const existing = document.getElementById('sellContactForm');
+      if (existing) existing.remove();
+      const summary = `${flowState.selectedCity.cityname} · ${flowState.selectedOem.oemname} ${flowState.selectedModel.modelname} · ${flowState.selectedYear.year} · ${flowState.selectedVariant.variantname}`;
+      const form = document.createElement('div');
+      form.id = 'sellContactForm';
+      form.innerHTML = `
+      <div style="font-size:11px;color:#555;background:#f0f6ff;border-radius:8px;padding:8px 10px;margin-bottom:12px;line-height:1.6;">${summary}</div>
+      <input id="scName" type="text" placeholder="Your Name *" style="width:100%;padding:9px 12px;border:1.5px solid #d1d9e6;border-radius:8px;font-family:var(--font);font-size:14px;margin-bottom:8px;outline:none;box-sizing:border-box;" />
+      <input id="scPhone" type="tel" placeholder="Mobile Number *" style="width:100%;padding:9px 12px;border:1.5px solid #d1d9e6;border-radius:8px;font-family:var(--font);font-size:14px;margin-bottom:8px;outline:none;box-sizing:border-box;" />
+      <input id="scOdo" type="number" placeholder="Odometer (km) - optional" style="width:100%;padding:9px 12px;border:1.5px solid #d1d9e6;border-radius:8px;font-family:var(--font);font-size:14px;margin-bottom:12px;outline:none;box-sizing:border-box;" />
+      <button onclick="window.submitSellForm()" style="width:100%;padding:12px;background:#0042BC;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--font);">Get Best Price →</button>
+      <div id="scMsg" style="margin-top:8px;font-size:13px;text-align:center;min-height:18px;"></div>`;
+      heroCitiesGrid.insertAdjacentElement('beforebegin', form);
+    }
+
+    window.submitSellForm = async function () {
+      const name = document.getElementById('scName').value.trim();
+      const phone = document.getElementById('scPhone').value.trim();
+      const msg = document.getElementById('scMsg');
+      if (!name || !phone) { msg.style.color = '#c00'; msg.textContent = 'Name and mobile are required.'; return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { msg.style.color = '#c00'; msg.textContent = 'Enter a valid 10-digit Indian mobile number.'; return; }
+      msg.style.color = '#0042BC'; msg.textContent = 'Submitting…';
+      await new Promise(r => setTimeout(r, 700));
+      document.querySelector('.hero-city-panel').innerHTML = `<div style="text-align:center;padding:30px 10px;">
+      <div style="font-size:40px;margin-bottom:12px;">&#9989;</div>
+      <h3 style="font-size:18px;font-weight:700;color:#111;margin-bottom:8px;">Request Received!</h3>
+      <p style="font-size:13px;color:#555;line-height:1.6;margin-bottom:16px;">Our team will call <strong>${name}</strong> at <strong>${phone}</strong> to give you the best price for your <strong>${flowState.selectedOem.oemname} ${flowState.selectedModel.modelname}</strong>.</p>
+      <button onclick="location.reload()" style="padding:10px 24px;background:#0042BC;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Sell Another EV</button>
+    </div>`;
+    };
+
+    if (citySearchInput) {
+      citySearchInput.addEventListener('input', (event) => {
+        const term = String(event.target.value || '').trim().toLowerCase();
+        flowState.filteredCities = flowState.cities
+          .filter(c => String(c.cityname || '').toLowerCase().includes(term))
+          .slice(0, 9);
+        renderCityCards();
+        heroCityStatus.textContent = flowState.filteredCities.length ? 'Select a city to get started.' : 'No matching city found.';
+      });
+    }
+
+    initBackBtn();
+    loadCities().catch((error) => {
+      const msg = String(error && error.message ? error.message : error);
+      heroCityStatus.textContent = 'Unable to load cities right now.';
+      console.error('City flow failed', error);
+    });
+  </script>
+</body>
+
+</html>

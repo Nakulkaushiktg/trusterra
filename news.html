@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media – TrusTerra</title>
+  <meta name="description" content="Media coverage, press releases, and news about TrusTerra – India's first trusted pre-owned EV marketplace." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --blue: #0042BC; --green: #02B93A; --font: 'IBM Plex Sans', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: #222; overflow-x: hidden; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* TOP BAR */
+    .top-bar { background: var(--blue); color: #fff; font-size: 13px; padding: 7px 24px; display: flex; justify-content: flex-end; align-items: center; gap: 28px; }
+    .top-bar a { color: #fff; display: flex; align-items: center; gap: 8px; }
+    .top-bar a img { width: 18px; height: 18px; object-fit: contain; }
+
+    /* HEADER */
+    header { background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.10); position: sticky; top: 0; z-index: 1000; }
+    .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .logo img { height: 46px; }
+    nav ul { display: flex; align-items: center; gap: 4px; }
+    nav ul li a { font-size: 14px; font-weight: 500; padding: 8px 13px; border-radius: 6px; color: #222; transition: background .18s, color .18s; }
+    nav ul li a:hover, nav ul li a.active { background: #f0f6ff; color: var(--blue); }
+    nav ul li.cta-nav a { background: var(--blue); color: #fff; padding: 9px 18px; border-radius: 8px; font-weight: 600; }
+    nav ul li.cta-nav a:hover { background: #0036a3; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #222; border-radius: 2px; }
+    .mobile-nav { display: none; position: fixed; top: 68px; left: 0; right: 0; background: #fff; z-index: 999; padding: 12px 0 20px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+    .mobile-nav.open { display: block; }
+    .mobile-nav ul li a { display: block; padding: 12px 24px; font-size: 15px; font-weight: 500; }
+    @media (max-width: 768px) { nav { display: none; } .hamburger { display: flex; } }
+
+    /* HERO */
+    .news-hero {
+      background: url('assets/hero-bg.png') center/cover no-repeat;
+      color: #111;
+      padding: 80px 5% 70px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .news-hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 700; line-height: 1.2; margin-bottom: 14px; }
+    .news-hero p { font-size: 18px; opacity: .85; max-width: 620px; line-height: 1.6; }
+
+    /* FEATURED IMAGE */
+    .news-featured {
+      padding: 60px 5% 0;
+    }
+    .news-featured img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.1);
+    }
+
+    /* GALLERY GRID */
+    .news-section { padding: 48px 5% 64px; }
+    .news-section h2 { font-size: 26px; font-weight: 700; color: #111; margin-bottom: 32px; }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .news-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      transition: transform .3s, box-shadow .3s;
+      cursor: pointer;
+    }
+    .news-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+    .news-card img { width: 100%; height: 320px; object-fit: cover; display: block; }
+    .news-card-body { padding: 20px 24px 24px; background: #fff; }
+    .news-card-body .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--green); margin-bottom: 8px; }
+    .news-card-body h3 { font-size: 18px; font-weight: 700; color: #111; line-height: 1.4; margin-bottom: 8px; }
+    .news-card-body p { font-size: 14px; color: #4b5563; line-height: 1.6; }
+
+    @media (max-width: 768px) {
+      .news-grid { grid-template-columns: 1fr; }
+      .news-card img { height: 220px; }
+    }
+
+    /* LIGHTBOX */
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 9998; align-items: center; justify-content: center; padding: 24px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 88vh; object-fit: contain; border-radius: 12px; }
+    .lightbox-close { position: absolute; top: 20px; right: 24px; font-size: 32px; color: #fff; cursor: pointer; line-height: 1; }
+
+    /* FOOTER */
+    footer { background: #0b1a35; color: rgba(255,255,255,.65); padding: 56px 0 0; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; padding-bottom: 40px; }
+    .footer-logo img { height: 42px; margin-bottom: 16px; filter: brightness(10); }
+    .footer-brand p { font-size: 13px; line-height: 1.8; max-width: 260px; }
+    .social-links { display: flex; gap: 12px; margin-top: 20px; }
+    .social-link { width: 36px; height: 36px; background: rgba(255,255,255,.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.7); font-size: 14px; transition: background .2s; }
+    .social-link:hover { background: var(--blue); color: #fff; }
+    .footer-col h4 { font-size: 13px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 16px; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,.55); }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-contact-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; font-size: 13px; }
+    .footer-contact-item i { color: var(--green); font-size: 14px; margin-top: 3px; }
+    .footer-contact-item a { color: rgba(255,255,255,.58); }
+    .footer-contact-item a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,.38); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 13px; color: rgba(255,255,255,.38); }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: 10px; text-align: center; } }
+
+    /* WHATSAPP */
+    .whatsapp-float { position: fixed; bottom: 28px; right: 28px; width: 58px; height: 58px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,.22); z-index: 9999; }
+    .whatsapp-float img { width: 32px; height: 32px; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="tel:+919871063011"><img src="assets/phone-icon.png" alt="phone" />+91-9871063011</a>
+    <a href="mailto:contact@trusterra.in"><img src="assets/email-icon.png" alt="email" />contact@trusterra.in</a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo"><img src="assets/logo.png" alt="TrusTerra" /></a>
+      <nav>
+        <ul>
+          <li><a href="/">Sell</a></li>
+          <li><a href="/about-us">About Us</a></li>
+          <li><a href="/how-tt-works">How TT Works</a></li>
+          <li><a href="/faq">FAQ's</a></li>
+          <li><a href="/contact-us">Contact us</a></li>
+          <li class="cta-nav"><a href="/join-the-revolution">Join the Revolution</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="/" onclick="toggleMenu()">Sell</a></li>
+      <li><a href="/about-us" onclick="toggleMenu()">About Us</a></li>
+      <li><a href="/how-tt-works" onclick="toggleMenu()">How TT Works</a></li>
+      <li><a href="/faq" onclick="toggleMenu()">FAQ's</a></li>
+      <li><a href="/contact-us" onclick="toggleMenu()">Contact us</a></li>
+      <li class="cta-nav"><a href="/join-the-revolution" onclick="toggleMenu()">Join the Revolution</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="news-hero">
+    <h1>Media</h1>
+    <p>Explore our latest coverage, press features, and on-ground moments from the TrusTerra journey.</p>
+  </div>
+
+  <!-- FEATURED IMAGE -->
+  <div class="news-featured">
+    <img src="assets/news-02.jpg" alt="TrusTerra Media" onclick="openLightbox(this.src)" style="cursor:zoom-in;" />
+  </div>
+
+  <!-- GALLERY GRID -->
+  <section class="news-section">
+    <h2>Gallery</h2>
+    <div class="news-grid">
+      <div class="news-card" onclick="openLightbox('assets/news-01.jpg')">
+        <img src="assets/news-01.jpg" alt="TrusTerra Media" loading="lazy" />
+        <div class="news-card-body">
+          <p class="tag">On Ground</p>
+          <h3>Building Trust, One EV at a Time</h3>
+          <p>TrusTerra team on the ground, verifying and listing pre-owned EVs across India.</p>
+        </div>
+      </div>
+      <div class="news-card" onclick="openLightbox('assets/news-03.jpg')">
+        <img src="assets/news-03.jpg" alt="TrusTerra Media" loading="lazy" />
+        <div class="news-card-body">
+          <p class="tag">Community</p>
+          <h3>Empowering EV Sellers Across Bharat</h3>
+          <p>Connecting sellers with trusted dealers through transparent, data-driven insights.</p>
+        </div>
+      </div>
+      <div class="news-card" onclick="openLightbox('assets/news-04.jpg')">
+        <img src="assets/news-04.jpg" alt="TrusTerra Media" loading="lazy" />
+        <div class="news-card-body">
+          <p class="tag">Events</p>
+          <h3>TrusTerra at EV Expos & Roadshows</h3>
+          <p>Engaging with the EV ecosystem — dealers, lenders, and fleet operators — across major cities.</p>
+        </div>
+      </div>
+      <div class="news-card" onclick="openLightbox('assets/news-05.jpg')">
+        <img src="assets/news-05.jpg" alt="TrusTerra Media" loading="lazy" />
+        <div class="news-card-body">
+          <p class="tag">Team</p>
+          <h3>The People Powering the Revolution</h3>
+          <p>Our passionate team working towards making India's EV resale market transparent and reliable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImg" src="" alt="Media" />
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/logo-footer.png" alt="TrusTerra" /></div>
+          <p>India's First Used Electric Vehicle Marketplace. Connecting EV owners with verified dealers for a transparent, hassle-free selling experience.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/trusterra.in/" target="_blank" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@Trusterra" target="_blank" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.linkedin.com/company/trusterra/" target="_blank" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Sell Your EV</a></li>
+            <li><a href="/about-us">About Us</a></li>
+            <li><a href="/how-tt-works">How TT Works</a></li>
+            <li><a href="/faq">FAQ's</a></li>
+            <li><a href="/contact-us">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/news" class="active">Media</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item"><i class="fa-solid fa-phone"></i><span><a href="tel:+919871063011">+91-9871063011</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a href="mailto:contact@trusterra.in">contact@trusterra.in</a></span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span><a href="https://wa.me/919871063011" target="_blank">WhatsApp Us</a></span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>New Delhi, India</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 TrusTerra. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919871063011" target="_blank" class="whatsapp-float">
+    <img src="assets/whatsapp.svg" alt="WhatsApp" />
+  </a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
